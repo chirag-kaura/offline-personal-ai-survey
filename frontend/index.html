@@ -1,0 +1,1375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="YOUR PHONE. YOUR AI. YOUR RULES. Give your phone a superpower — a 3-minute concept research survey for an offline-first personal AI assistant.">
+<title>Give Your Phone a Superpower — Concept Research Survey</title>
+<style>
+:root{
+  --bg:#0b1020;
+  --panel:#131c31;
+  --panel2:#1b2742;
+  --panel3:#213152;
+  --ink:#f4f7ff;
+  --muted:#b4c0d9;
+  --line:#2c3b5c;
+  --accent:#a78bfa;
+  --accent-strong:#8b5cf6;
+  --accent2:#5eead4;
+  --good:#86efac;
+  --warn:#fbbf24;
+  --danger:#fca5a5;
+  --danger-bg:#3b1922;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(139,92,246,.22) 0,transparent 42%),
+    radial-gradient(ellipse at 88% 12%,rgba(94,234,212,.12) 0,transparent 36%),
+    var(--bg);
+  color:var(--ink);
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  min-height:100dvh;
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+.hp-field{
+  position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;
+}
+.shell{max-width:740px;margin:0 auto;padding:16px 16px 48px;min-height:100dvh}
+
+/* Header */
+.top{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin:2px 0 18px;flex-wrap:wrap;
+}
+.brand{
+  font-weight:800;font-size:13px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink);display:flex;align-items:center;gap:7px;
+}
+.brand-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 0 10px rgba(94,234,212,.55);flex:none;
+}
+.privacy-btn{
+  font-size:12px;font-weight:650;color:var(--accent2);
+  background:rgba(32,61,72,.55);border:1px solid #2b6f68;
+  padding:7px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;
+  min-height:36px;transition:background .15s,border-color .15s;
+}
+.privacy-btn:hover{background:rgba(43,111,104,.45);border-color:var(--accent2)}
+
+/* Cards & Hero */
+.hero,.card{
+  padding:24px 20px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:linear-gradient(160deg,rgba(26,38,65,.96),rgba(17,24,43,.98));
+  box-shadow:0 18px 60px rgba(0,0,0,.38);
+}
+.card{margin-top:14px;animation:fadeUp .22s ease-out}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.kicker{
+  color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+}
+h1{
+  font-size:clamp(30px,7.2vw,46px);line-height:1.06;letter-spacing:-.035em;
+  margin:10px 0 12px;font-weight:850;
+}
+.headline-accent{
+  background:linear-gradient(95deg,var(--accent2),#93c5fd 60%,var(--accent));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{color:#d3dcf2;font-size:16.5px;max-width:600px;margin:10px 0 18px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.pill{
+  font-size:12.5px;font-weight:600;color:#e0e8ff;background:#223050;
+  border:1px solid #34476e;padding:7px 11px;border-radius:999px;
+}
+.research-banner{
+  background:rgba(30,45,74,.75);border:1px solid #354b75;border-left:4px solid var(--accent2);
+  border-radius:14px;padding:12px 14px;margin:16px 0 18px;font-size:13.5px;color:#d6e0f5;
+}
+.research-banner strong{color:var(--ink)}
+
+/* Privacy disclosure accordion */
+details.privacy-box{
+  margin-top:16px;border:1px solid #2d4263;border-radius:14px;
+  background:rgba(13,20,36,.75);padding:12px 14px;
+}
+details.privacy-box summary{
+  cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent2);
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+details.privacy-box summary::-webkit-details-marker{display:none}
+details.privacy-box summary::after{content:"▾";font-size:14px;transition:transform .2s}
+details.privacy-box[open] summary::after{transform:rotate(180deg)}
+.privacy-list{
+  margin:12px 0 4px;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.55;
+}
+.privacy-list li{margin-bottom:7px}
+.privacy-list strong{color:var(--ink)}
+
+/* Buttons */
+.primary,.secondary,.ghost{
+  border:0;border-radius:14px;padding:14px 18px;font-weight:750;min-height:50px;
+  transition:transform .12s,box-shadow .15s,background .15s,opacity .15s;
+}
+.primary{
+  background:linear-gradient(100deg,var(--accent),#7aa2ff);
+  color:#0c1022;width:100%;box-shadow:0 8px 24px rgba(139,92,246,.32);
+}
+.primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 28px rgba(139,92,246,.42)}
+.primary:active:not(:disabled){transform:translateY(0)}
+.primary:disabled{opacity:.6;cursor:not-allowed}
+.secondary{background:#233152;color:var(--ink);border:1px solid #3e527a}
+.secondary:hover{background:#2c3d63}
+.ghost{background:transparent;color:var(--muted);padding:10px 14px}
+.ghost:hover{color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent2);outline-offset:3px;
+}
+
+/* Progress */
+.progress-wrap{margin:6px 0 12px}
+.progress-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  color:var(--muted);font-size:12.5px;font-weight:650;margin-bottom:8px;
+}
+.bar{height:9px;border-radius:99px;background:#22304d;overflow:hidden;border:1px solid #2e4066}
+.fill{
+  height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:width .32s ease;
+}
+.stage-dots{display:flex;gap:6px;margin-top:8px}
+.stage-dot{
+  flex:1;height:4px;border-radius:4px;background:#243352;transition:background .2s;
+}
+.stage-dot.done{background:var(--accent2)}
+.stage-dot.active{background:var(--accent)}
+
+/* Stage content */
+.stage-tag{
+  font-size:12px;color:var(--accent2);font-weight:800;text-transform:uppercase;letter-spacing:.11em;
+}
+h2{font-size:clamp(22px,5vw,26px);line-height:1.22;margin:8px 0 6px}
+h2:focus{outline:none}
+.hint{color:var(--muted);font-size:14.5px;margin:6px 0 18px}
+
+fieldset.field{border:0;margin:20px 0;padding:0}
+div.field{margin:20px 0}
+fieldset.field legend,div.field>label{
+  display:block;font-weight:700;font-size:15.5px;margin-bottom:10px;color:var(--ink);width:100%;
+}
+.badge-opt{
+  display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--accent2);background:rgba(32,61,72,.65);border:1px solid #2e6d66;
+  padding:2px 7px;border-radius:99px;margin-left:8px;vertical-align:middle;
+}
+.sub{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:6px}
+
+/* Choice cards */
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .opt-card{
+  display:flex;align-items:center;gap:10px;min-height:58px;padding:12px 13px;
+  background:var(--panel2);border:1.5px solid #334569;border-radius:15px;
+  color:#edf2ff;font-size:14.5px;line-height:1.35;transition:border-color .15s,background .15s,transform .1s;
+}
+.opt:hover .opt-card{border-color:#566f9e;background:var(--panel3)}
+.opt input:checked+.opt-card{
+  border-color:var(--accent2);background:#1b3b47;
+  box-shadow:inset 0 0 0 1px var(--accent2),0 4px 16px rgba(94,234,212,.14);
+}
+.opt input:focus-visible+.opt-card{outline:3px solid var(--accent2);outline-offset:2px}
+.icon{font-size:20px;flex:none;line-height:1}
+
+/* Level 4 Loadout Slots */
+.loadout-bar{
+  background:rgba(13,20,36,.85);border:1px solid #32476d;border-radius:16px;
+  padding:13px 14px;margin-bottom:14px;
+}
+.loadout-head{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:13px;font-weight:750;margin-bottom:10px;
+}
+.loadout-count{
+  color:var(--accent2);background:rgba(32,61,72,.75);border:1px solid #2f726a;
+  padding:3px 10px;border-radius:999px;font-size:12px;
+}
+.loadout-count.ready{color:#0c1022;background:var(--accent2);border-color:var(--accent2)}
+.loadout-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{
+  min-height:46px;padding:8px 10px;border-radius:12px;
+  border:1.5px dashed #3a4f78;background:rgba(21,31,54,.65);
+  color:#8da0c4;font-size:12px;display:flex;align-items:center;gap:6px;line-height:1.25;
+}
+.slot.filled{
+  border-style:solid;border-color:var(--accent2);background:#1c3d49;color:var(--ink);font-weight:600;
+}
+
+/* Rating scale */
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale label{position:relative;display:block}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale .scale-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:54px;padding:10px 4px;text-align:center;
+  background:var(--panel2);border:1.5px solid #334569;border-radius:13px;
+  color:var(--ink);font-size:13px;transition:border-color .15s,background .15s;
+}
+.scale .scale-num{font-weight:800;font-size:16px}
+.scale .scale-lbl{font-size:10.5px;color:var(--muted);line-height:1.15}
+.scale label:hover .scale-btn{border-color:#566f9e;background:var(--panel3)}
+.scale input:checked+.scale-btn{
+  background:#1b3b47;border-color:var(--accent2);
+  box-shadow:inset 0 0 0 1px var(--accent2);
+}
+.scale input:checked+.scale-btn .scale-lbl{color:#d8fff8}
+.scale input:focus-visible+.scale-btn{outline:3px solid var(--accent2);outline-offset:2px}
+
+/* Text inputs */
+input[type=text],input[type=email],textarea{
+  width:100%;background:#0d1527;color:var(--ink);
+  border:1.5px solid #394b6e;border-radius:13px;padding:13px 14px;
+  transition:border-color .15s;
+}
+input[type=text]:focus,input[type=email]:focus,textarea:focus{border-color:var(--accent2)}
+textarea{min-height:108px;resize:vertical}
+.char-count{font-size:11.5px;color:#8e9ebe;text-align:right;margin-top:4px}
+
+/* Errors & Notices */
+.error-box{
+  margin-top:14px;padding:11px 14px;border-radius:12px;
+  background:var(--danger-bg);border:1px solid #8a3545;color:var(--danger);
+  font-size:13.5px;display:none;
+}
+.error-box.visible{display:block}
+.status-info{
+  margin-top:10px;font-size:13px;color:var(--accent2);min-height:20px;
+}
+
+.actions{display:flex;gap:10px;margin-top:22px}
+.actions .primary{flex:1}
+.actions .secondary{min-width:100px}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* Completion */
+.reward{
+  display:flex;align-items:center;gap:14px;
+  background:linear-gradient(120deg,rgba(27,63,62,.85),rgba(32,48,79,.85));
+  border:1px solid #2f7d72;padding:16px;border-radius:16px;margin:16px 0;
+}
+.reward b{color:var(--good);font-size:16px}
+.summary-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.summary-chip{
+  font-size:12.5px;background:#1a3642;border:1px solid #2e7068;
+  color:#e4fff9;padding:6px 10px;border-radius:999px;
+}
+.beta-card{
+  margin-top:18px;padding:18px;border-radius:16px;
+  background:rgba(13,20,36,.75);border:1px solid #304468;
+}
+.consent{
+  display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:#d0dcf2;
+  margin-top:12px;cursor:pointer;
+}
+.consent input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--accent2)}
+.id-box{
+  margin-top:14px;padding:10px 12px;border-radius:12px;background:#0d1527;
+  border:1px solid #2c3d5e;font-size:12px;color:var(--muted);
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.id-box code{color:#d7e3ff;font-size:12px;word-break:break-all}
+
+.footer{color:#94a3c2;font-size:12px;text-align:center;margin:24px 0 8px;line-height:1.5}
+.footer a,.footer button{
+  color:var(--accent2);background:none;border:0;padding:0;text-decoration:underline;font-size:12px;
+}
+.hidden{display:none!important}
+
+/* Privacy Dialog */
+dialog.privacy-modal{
+  max-width:600px;width:calc(100% - 24px);padding:22px 20px;border-radius:20px;
+  background:#11192e;color:var(--ink);border:1px solid #394e76;
+  box-shadow:0 24px 80px rgba(0,0,0,.65);
+}
+dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(4px)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.modal-head h3{margin:0;font-size:18px}
+
+@media(max-width:560px){
+  .shell{padding:12px 12px 34px}
+  .hero,.card{padding:20px 15px;border-radius:19px}
+  .options{grid-template-columns:1fr}
+  .loadout-slots{grid-template-columns:1fr}
+  .scale{gap:5px}
+  .scale .scale-btn{min-height:52px;padding:8px 2px}
+  .scale .scale-lbl{font-size:9.5px}
+  .actions{
+    position:sticky;bottom:8px;z-index:10;
+    background:linear-gradient(transparent,rgba(11,16,32,.96) 24%);
+    padding-top:14px;
+  }
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="brand"><span class="brand-dot" aria-hidden="true"></span>YOUR PHONE. YOUR AI. YOUR RULES.</div>
+    <button type="button" class="privacy-btn" id="openPrivacy">🔒 Privacy &amp; Data Notice</button>
+  </header>
+
+  <!-- INTRO SCREEN -->
+  <section class="hero" id="intro" aria-labelledby="heroHeading">
+    <div class="kicker">Concept Research Mission · 7 Short Levels</div>
+    <h1 id="heroHeading">GIVE YOUR PHONE<br><span class="headline-accent">A SUPERPOWER.</span></h1>
+    <p class="lead">What if your phone had an AI that understood how you work, helped manage your digital life and respected your privacy?</p>
+
+    <div class="pills" aria-label="Survey overview">
+      <span class="pill">⚡ 7 quick levels</span>
+      <span class="pill">🎮 Pick your top 3 powers</span>
+      <span class="pill">🕒 ~3 minutes</span>
+      <span class="pill">🔓 No account needed</span>
+    </div>
+
+    <div class="research-banner">
+      <strong>Early concept research — not a finished product.</strong>
+      We are validating whether an offline-first personal AI assistant solves real everyday phone frustrations. Honest answers — including <em>"not interested"</em> — help us build the right thing (or avoid building the wrong one).
+    </div>
+
+    <button type="button" class="primary" id="start">Start the 7-level mission →</button>
+
+    <p class="note">
+      No login or email required. Optional text questions can be skipped. Please do not enter passwords, Aadhaar/PAN, financial account numbers, private messages, or sensitive personal data.
+    </p>
+
+    <details class="privacy-box">
+      <summary>How your survey responses are handled (online research notice)</summary>
+      <ul class="privacy-list">
+        <li><strong>Online research form:</strong> Although we are researching an <em>offline-first</em> AI concept, this survey is hosted online and your submitted answers are sent over HTTPS to our research database — not stored offline.</li>
+        <li><strong>What we collect:</strong> Your anonymous survey answers, a random browser-generated Explorer ID (not linked to your name or email), stage completion progress, and optional campaign tags (e.g., LinkedIn, Instagram, WhatsApp). We do not collect IP addresses, browser fingerprints, or precise location.</li>
+        <li><strong>Why &amp; who accesses it:</strong> Used solely by the product research team via private token-protected analytics to understand smartphone frustrations and prioritize features.</li>
+        <li><strong>Storage &amp; retention:</strong> Stored in an encrypted managed PostgreSQL database (Supabase) via our HTTPS API (Render). Retained for up to 12 months after the research campaign closes, or deleted earlier on request.</li>
+        <li><strong>Optional beta email:</strong> If you choose to join the tester list at the end, your email requires a separate unchecked opt-in and is stored in a completely separate database table with no link to your survey answers.</li>
+        <li><strong>Deletion requests:</strong> After submitting, you will see your anonymous Explorer ID. You can request deletion of your answers or beta email at any time (see Privacy &amp; Data Notice).</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- SURVEY STAGES -->
+  <section id="survey" class="hidden" aria-live="polite">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="level">LEVEL 1 OF 7</span>
+        <span id="percent">0% complete</span>
+      </div>
+      <div class="bar" role="progressbar" id="progressBar" aria-label="Survey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="fill" id="fill"></div>
+      </div>
+      <div class="stage-dots" id="stageDots" aria-hidden="true"></div>
+    </div>
+
+    <div class="card">
+      <div class="stage-tag" id="tag">LEVEL 1 · YOUR WORLD</div>
+      <h2 id="heading" tabindex="-1"></h2>
+      <p class="hint" id="description"></p>
+
+      <!-- Honeypot field for basic automated spam bots -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="hpWebsite">Website</label>
+        <input id="hpWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div id="content"></div>
+
+      <div class="error-box" id="error" role="alert" aria-live="assertive"></div>
+      <div class="status-info" id="submitStatus" aria-live="polite"></div>
+
+      <div class="actions">
+        <button type="button" class="secondary" id="back">← Back</button>
+        <button type="button" class="primary" id="next">Continue →</button>
+      </div>
+      <p class="note" id="skipNote"></p>
+    </div>
+  </section>
+
+  <!-- COMPLETION & OPTIONAL BETA SIGNUP -->
+  <section id="done" class="hero hidden" aria-labelledby="doneHeading">
+    <div class="kicker">Mission Complete · 7 of 7 Levels</div>
+    <h1 id="doneHeading">Your input<br><span class="headline-accent">shapes what gets built.</span></h1>
+    <p class="lead" id="thanks">Thank you — your anonymous answers have been securely recorded.</p>
+
+    <div class="reward">
+      <span style="font-size:32px" aria-hidden="true">🏅</span>
+      <div>
+        <b>Founding Explorer</b>
+        <div class="note" style="margin-top:4px">You helped identify real smartphone frustrations and privacy boundaries.</div>
+        <div class="summary-chips" id="equippedSummary" aria-label="Your chosen top 3 powers"></div>
+      </div>
+    </div>
+
+    <div class="id-box">
+      <span>Anonymous Explorer ID (save only if you ever want to request deletion): <code id="explorerIdDisplay"></code></span>
+      <button type="button" class="ghost" id="copyIdBtn" style="min-height:34px;padding:4px 10px;font-size:12px">Copy ID</button>
+    </div>
+
+    <div class="beta-card" id="betaCard">
+      <h2 style="font-size:19px;margin-top:0">Optional: Test an early prototype?</h2>
+      <p class="hint" style="margin-bottom:14px">
+        Completely optional. If you leave an email below, it is stored in a <strong>separate table</strong> and is never linked to your survey answers.
+      </p>
+
+      <div class="field" style="margin:12px 0">
+        <label for="betaEmail">Email address <span class="badge-opt">Optional</span></label>
+        <input id="betaEmail" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email">
+      </div>
+
+      <label class="consent" for="betaConsent">
+        <input id="betaConsent" type="checkbox">
+        <span>I explicitly agree to be contacted about early prototype testing for this offline personal AI concept. I understand this is optional, separate from my anonymous survey answers, and I can withdraw at any time.</span>
+      </label>
+
+      <button type="button" class="primary" id="betaSubmit" style="margin-top:16px">Join the optional tester list</button>
+      <p class="note" id="betaStatus" aria-live="polite" style="color:var(--accent2)"></p>
+    </div>
+
+    <div style="margin-top:14px;text-align:center">
+      <button type="button" class="ghost" id="finish">No thanks, I'm done</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    YOUR PHONE. YOUR AI. YOUR RULES. · Early concept research · Online research form ·
+    <button type="button" id="footerPrivacy">Privacy &amp; Deletion Policy</button>
+  </footer>
+</main>
+
+<!-- PRIVACY MODAL -->
+<dialog class="privacy-modal" id="privacyModal" aria-labelledby="privacyModalTitle">
+  <div class="modal-head">
+    <h3 id="privacyModalTitle">🔒 Privacy &amp; Data Notice</h3>
+    <button type="button" class="secondary" id="closePrivacy" style="min-height:38px;padding:6px 14px">Close</button>
+  </div>
+  <p class="note" style="margin-top:0">
+    Notice Version: <code id="noticeVersionLabel">2026-12-v1</code> · This survey is an <strong>online market research form</strong> for a proposed offline-first personal AI smartphone assistant (concept stage, not a released app).
+  </p>
+  <ul class="privacy-list">
+    <li><strong>Data collected:</strong> Anonymous responses to the 7 levels, a random client-generated Explorer ID, completion duration, non-identifying stage drop-off events, and campaign UTM tags if you arrived via a campaign link.</li>
+    <li><strong>What we do NOT collect:</strong> No names, phone numbers, Aadhaar/PAN, passwords, financial credentials, precise location, browser fingerprints, or stored IP addresses.</li>
+    <li><strong>Where data is stored:</strong> Frontend hosted on Netlify; HTTPS API hosted on Render (FastAPI); data persisted in managed PostgreSQL (Supabase) with strict access controls.</li>
+    <li><strong>Who can access it:</strong> Only authorized project researchers via a private, token-authenticated analytics dashboard. Beta emails are never shown in general analytics or public reports.</li>
+    <li><strong>Retention period:</strong> Up to 12 months after the research campaign ends, after which raw survey data is purged or aggregated.</li>
+    <li><strong>Optional beta signup:</strong> Requires your separate, unchecked-by-default consent and is stored in a dedicated table without linking to your survey answers.</li>
+    <li><strong>Deletion &amp; withdrawal:</strong> Email <span id="contactEmailLabel"></span> with your anonymous Explorer ID (to delete survey answers) or your email address (to unsubscribe and delete from the beta list).</li>
+  </ul>
+</dialog>
+
+<script src="./config.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const CFG = Object.assign(
+    {
+      API_BASE: "",
+      SURVEY_VERSION: "v2",
+      PRIVACY_NOTICE_VERSION: "2026-12-v1",
+      CONTACT_EMAIL: "research@offline-personal-ai.example"
+    },
+    window.SURVEY_CONFIG || {}
+  );
+  const API_BASE = (CFG.API_BASE || "").replace(/\/+$/, "");
+
+  const PAIN_NONE = "None of these / my phone works fine";
+  const PERM_NONE = "None / comfortable with permissions";
+
+  const QUESTIONS = [
+    {
+      stageNum: 1,
+      tag: "LEVEL 1 · YOUR WORLD",
+      title: "First, a little about your phone life.",
+      desc: "Just enough context to understand whose problems we're hearing. No personal identifiers.",
+      skipNote: "All 3 quick taps are required on this level.",
+      fields: [
+        {
+          id: "role",
+          label: "Which best describes you?",
+          type: "single",
+          opts: [
+            ["🎓", "Student"],
+            ["💼", "Working professional"],
+            ["🧑‍💻", "Freelancer / creator"],
+            ["🏪", "Business owner"],
+            ["🏠", "Homemaker / caregiver"],
+            ["🌱", "Other / prefer not to say"]
+          ]
+        },
+        {
+          id: "phone_os",
+          label: "Which phone do you use most?",
+          type: "single",
+          opts: [
+            ["🤖", "Android"],
+            ["🍎", "iPhone"],
+            ["🔄", "Both / other"]
+          ]
+        },
+        {
+          id: "phone_use",
+          label: "How often do you use your phone?",
+          type: "single",
+          opts: [
+            ["☀️", "Occasionally"],
+            ["📱", "A few hours a day"],
+            ["⚡", "Most of the day"]
+          ]
+        }
+      ]
+    },
+    {
+      stageNum: 2,
+      tag: "LEVEL 2 · THE FRICTION FINDER",
+      title: "Where does your phone make life harder?",
+      desc: "Think about the last 7 days. Choose up to 3 frustrations that genuinely happened — not things that merely sound interesting.",
+      skipNote: "Pick at least 1 frustration (or 'None of these') and frequency. The workaround text box is optional.",
+      fields: [
+        {
+          id: "pain_points",
+          label: "Which have frustrated you recently? (Choose 1 to 3)",
+          type: "multi",
+          min: 1,
+          max: 3,
+          exclusiveOption: PAIN_NONE,
+          opts: [
+            ["🔎", "I can't find a photo, file or note when I need it"],
+            ["🔔", "I forget tasks, follow-ups or important dates"],
+            ["🔁", "I keep switching between apps to finish one task"],
+            ["📄", "I struggle to find or understand information in documents"],
+            ["💸", "I lose track of spending, bills or subscriptions"],
+            ["🧠", "I repeat the same small actions again and again"],
+            ["🗂️", "My notifications, messages or information feel scattered"],
+            ["🤷", PAIN_NONE]
+          ]
+        },
+        {
+          id: "pain_frequency",
+          label: "How often does your biggest frustration happen?",
+          type: "single",
+          opts: [
+            ["1️⃣", "Less than once a week"],
+            ["2️⃣", "1–3 times a week"],
+            ["3️⃣", "Almost every day"],
+            ["4️⃣", "Several times a day"]
+          ]
+        },
+        {
+          id: "workaround",
+          label: "What do you usually do when it happens?",
+          type: "text",
+          maxLength: 500,
+          placeholder: "e.g. search manually, ask someone, use another app…",
+          optional: true
+        }
+      ]
+    },
+    {
+      stageNum: 3,
+      tag: "LEVEL 3 · TRY THE SUPERPOWERS",
+      title: "Which of these would actually help?",
+      desc: "Imagine these proposed abilities existed on your phone. Rate real-life usefulness, not how futuristic they sound.",
+      skipNote: "Rate all 5 scenarios from 1 (Not useful) to 5 (Very useful).",
+      fields: [
+        {
+          id: "scenario_gallery",
+          label: "Find a photo by describing it — “the receipt from my trip” — without scrolling endlessly.",
+          type: "rating",
+          lowLabel: "Not useful",
+          highLabel: "Very useful",
+          legend: "1 = Not useful · 5 = Extremely useful"
+        },
+        {
+          id: "scenario_planner",
+          label: "Turn “help me prepare for tomorrow” into a suggested plan using your tasks and calendar.",
+          type: "rating",
+          lowLabel: "Not useful",
+          highLabel: "Very useful",
+          legend: "1 = Not useful · 5 = Extremely useful"
+        },
+        {
+          id: "scenario_docs",
+          label: "Find a document and summarize the key details stored on your phone.",
+          type: "rating",
+          lowLabel: "Not useful",
+          highLabel: "Very useful",
+          legend: "1 = Not useful · 5 = Extremely useful"
+        },
+        {
+          id: "scenario_voice",
+          label: "Use natural voice instructions to start permitted actions, like drafting a reminder.",
+          type: "rating",
+          lowLabel: "Not useful",
+          highLabel: "Very useful",
+          legend: "1 = Not useful · 5 = Extremely useful"
+        },
+        {
+          id: "scenario_expenses",
+          label: "Understand your spending from information you choose to add or connect locally.",
+          type: "rating",
+          lowLabel: "Not useful",
+          highLabel: "Very useful",
+          legend: "1 = Not useful · 5 = Extremely useful"
+        }
+      ]
+    },
+    {
+      stageNum: 4,
+      tag: "LEVEL 4 · BUILD YOUR LOADOUT",
+      title: "You can only equip 3 powers.",
+      desc: "Pick the exact three capabilities you would want first. This forced trade-off helps us prioritize the first version.",
+      skipNote: "Choose exactly 3 powers to lock in your MVP loadout.",
+      fields: [
+        {
+          id: "top_features",
+          label: "Choose exactly 3 capabilities for your loadout",
+          type: "multi",
+          min: 3,
+          max: 3,
+          loadout: true,
+          opts: [
+            ["🖼️", "Smart photo & file finder"],
+            ["📅", "Daily planner, reminders & calendar help"],
+            ["🎙️", "Voice assistant for phone tasks"],
+            ["📚", "Private document search & summaries"],
+            ["💰", "Personal expense and bill tracker"],
+            ["🧠", "Personal memory for things I choose to save"],
+            ["⚙️", "Automate repetitive phone workflows"],
+            ["👀", "Camera-based visual understanding"],
+            ["🛡️", "Privacy controls and on-device AI"]
+          ]
+        }
+      ]
+    },
+    {
+      stageNum: 5,
+      tag: "LEVEL 5 · THE MAGIC WAND",
+      title: "Your turn to invent the superpower.",
+      desc: "No feature list. Tell us what one superpower you wish your smartphone had. A real-life recent incident is even more useful.",
+      skipNote: "Both open-ended questions are optional — skip ahead whenever you're ready.",
+      fields: [
+        {
+          id: "magic_wand",
+          label: "If your phone had one new superpower, what would you ask it to do?",
+          type: "textarea",
+          maxLength: 1500,
+          placeholder: "Imagine it's Monday morning. What would you love your phone to take care of?",
+          optional: true
+        },
+        {
+          id: "last_incident",
+          label: "Can you describe a recent incident where this would have helped?",
+          type: "text",
+          maxLength: 800,
+          placeholder: "A single sentence is plenty…",
+          optional: true
+        }
+      ]
+    },
+    {
+      stageNum: 6,
+      tag: "LEVEL 6 · THE TRUST CHECK",
+      title: "What would make you comfortable using it?",
+      desc: "Privacy is a design choice, not a slogan. Tell us where your real boundaries are — saying no is completely fine.",
+      skipNote: "Permission concerns are multi-select (optional if none). Processing preference, control, and adoption likelihood are required.",
+      fields: [
+        {
+          id: "processing_pref",
+          label: "Where would you prefer your personal data to be processed?",
+          type: "single",
+          opts: [
+            ["📴", "Only on my device"],
+            ["☁️", "Cloud is okay if secure and transparent"],
+            ["⚖️", "A mix, with clear control"],
+            ["❔", "Not sure / it depends"]
+          ]
+        },
+        {
+          id: "permission_concerns",
+          label: "Which permissions would make you cautious? (Choose any)",
+          type: "multi",
+          optional: true,
+          exclusiveOption: PERM_NONE,
+          opts: [
+            ["🖼️", "Photos and files"],
+            ["🎤", "Microphone"],
+            ["📷", "Camera"],
+            ["👥", "Contacts"],
+            ["💬", "Messages and notifications"],
+            ["📍", "Location"],
+            ["📆", "Calendar and reminders"],
+            ["💳", "Financial information"],
+            ["🚫", PERM_NONE]
+          ]
+        },
+        {
+          id: "trust_control",
+          label: "Which privacy control matters most to you?",
+          type: "single",
+          opts: [
+            ["🔘", "I approve every action"],
+            ["🧾", "I can see what the AI accessed and why"],
+            ["🗑️", "I can inspect and delete its memory"],
+            ["⏸️", "I can pause or disable it instantly"],
+            ["🔐", "Sensitive data never leaves my device"]
+          ]
+        },
+        {
+          id: "privacy_adoption",
+          label: "If useful features worked offline and personal data stayed on-device, how likely would you be to try it?",
+          type: "rating",
+          lowLabel: "Very unlikely",
+          highLabel: "Very likely",
+          legend: "1 = Very unlikely · 5 = Very likely"
+        }
+      ]
+    },
+    {
+      stageNum: 7,
+      tag: "LEVEL 7 · YOUR CALL",
+      title: "One last thing — your call.",
+      desc: "Your answers are just as valuable if you aren't interested in a beta. We don't need your name or email to count your response.",
+      skipNote: "Choose your prototype interest to submit. Feedback is optional.",
+      fields: [
+        {
+          id: "beta_interest",
+          label: "Would you try an early prototype when it's ready?",
+          type: "single",
+          opts: [
+            ["🚀", "Yes, definitely"],
+            ["👀", "Maybe — show me more first"],
+            ["⏳", "Not right now"],
+            ["🙅", "No, thanks"]
+          ]
+        },
+        {
+          id: "anything_else",
+          label: "Anything else we should know?",
+          type: "textarea",
+          maxLength: 1500,
+          placeholder: "Optional feedback, skepticism, or ideas…",
+          optional: true
+        }
+      ]
+    }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+
+  // Anonymous Explorer ID (no fingerprinting, pure random UUID)
+  function getOrCreateExplorerId() {
+    let id = localStorage.getItem("explorer_id");
+    if (!id || !/^[A-Za-z0-9_-]{8,100}$/.test(id)) {
+      id = (crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : "exp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+      localStorage.setItem("explorer_id", id);
+    }
+    return id;
+  }
+
+  // UTM attribution persistence across session
+  function getUtmAttribution() {
+    const STORAGE_KEY = "survey_utm_v2";
+    const params = new URLSearchParams(window.location.search);
+    const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+    let stored = {};
+    try {
+      stored = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (_) {
+      stored = {};
+    }
+    let updated = false;
+    keys.forEach((k) => {
+      const val = params.get(k);
+      if (val && !val.includes("@")) {
+        stored[k] = val.trim().toLowerCase().slice(0, 120);
+        updated = true;
+      }
+    });
+    if (updated) {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+      } catch (_) {}
+    }
+    return {
+      utm_source: stored.utm_source || null,
+      utm_medium: stored.utm_medium || null,
+      utm_campaign: stored.utm_campaign || null,
+      utm_content: stored.utm_content || null
+    };
+  }
+
+  const anonId = getOrCreateExplorerId();
+  const utm = getUtmAttribution();
+  const sentEvents = new Set();
+
+  let stage = 0;
+  let startedAtMs = null;
+  let answers = {};
+
+  // Restore unfinished draft if present
+  try {
+    const savedDraft = JSON.parse(localStorage.getItem("survey_draft_v2") || "null");
+    if (savedDraft && typeof savedDraft === "object" && !localStorage.getItem("survey_submitted_v2")) {
+      answers = savedDraft;
+    }
+  } catch (_) {}
+
+  function saveDraft() {
+    try {
+      localStorage.setItem("survey_draft_v2", JSON.stringify(answers));
+    } catch (_) {}
+  }
+
+  // Non-blocking deduplicated funnel analytics emitter
+  function trackEvent(eventName, surveyStage, metadata) {
+    const dedupeKey = eventName === "survey_error"
+      ? `${eventName}:${Date.now()}:${Math.random()}`
+      : `${eventName}:${surveyStage == null ? -1 : surveyStage}`;
+    if (sentEvents.has(dedupeKey)) return;
+    sentEvents.add(dedupeKey);
+
+    const payload = {
+      respondent_id: anonId,
+      event_name: eventName,
+      survey_stage: surveyStage == null ? null : surveyStage,
+      utm: utm,
+      metadata: Object.assign({ survey_version: CFG.SURVEY_VERSION }, metadata || {})
+    };
+
+    try {
+      fetch(`${API_BASE}/api/events`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  // Silent warm-up ping so Render free-tier instances wake while user reads intro
+  function warmUpBackend() {
+    try {
+      fetch(`${API_BASE}/health`, { method: "GET", cache: "no-store" }).catch(() => {});
+    } catch (_) {}
+  }
+
+  function showError(msg) {
+    const box = $("error");
+    if (!msg) {
+      box.textContent = "";
+      box.classList.remove("visible");
+      return;
+    }
+    box.textContent = msg;
+    box.classList.add("visible");
+  }
+
+  function updateLoadoutBar(field) {
+    const selected = answers[field.id] || [];
+    const countEl = $("loadoutCount");
+    const slotsEl = $("loadoutSlots");
+    if (!countEl || !slotsEl) return;
+    countEl.textContent = `${selected.length} / 3 equipped`;
+    countEl.classList.toggle("ready", selected.length === 3);
+
+    const iconMap = {};
+    field.opts.forEach(([ico, txt]) => { iconMap[txt] = ico; });
+
+    slotsEl.innerHTML = "";
+    for (let i = 0; i < 3; i++) {
+      const slot = document.createElement("div");
+      if (selected[i]) {
+        slot.className = "slot filled";
+        slot.innerHTML = `<span aria-hidden="true">${iconMap[selected[i]] || "⚡"}</span><span>${selected[i]}</span>`;
+      } else {
+        slot.className = "slot";
+        slot.textContent = `Slot ${i + 1} — Empty`;
+      }
+      slotsEl.appendChild(slot);
+    }
+  }
+
+  function renderStageDots() {
+    const dots = $("stageDots");
+    dots.innerHTML = "";
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      const d = document.createElement("div");
+      d.className = "stage-dot" + (i < stage ? " done" : (i === stage ? " active" : ""));
+      dots.appendChild(d);
+    }
+  }
+
+  function render() {
+    const q = QUESTIONS[stage];
+    $("intro").classList.add("hidden");
+    $("done").classList.add("hidden");
+    $("survey").classList.remove("hidden");
+
+    const pct = Math.round((stage / QUESTIONS.length) * 100);
+    $("level").textContent = `LEVEL ${q.stageNum} OF ${QUESTIONS.length}`;
+    $("percent").textContent = `${pct}% complete`;
+    $("fill").style.width = `${pct}%`;
+    $("progressBar").setAttribute("aria-valuenow", String(pct));
+    renderStageDots();
+
+    $("tag").textContent = q.tag;
+    $("heading").textContent = q.title;
+    $("description").textContent = q.desc;
+    $("skipNote").textContent = q.skipNote || "";
+    $("back").style.visibility = stage === 0 ? "hidden" : "visible";
+    $("next").disabled = false;
+    $("next").textContent = stage === QUESTIONS.length - 1 ? "Submit answers →" : "Continue →";
+    $("submitStatus").textContent = "";
+    showError("");
+
+    const content = $("content");
+    content.innerHTML = "";
+
+    q.fields.forEach((f) => {
+      if (f.type === "single" || f.type === "multi" || f.type === "rating") {
+        const fs = document.createElement("fieldset");
+        fs.className = "field";
+        const legend = document.createElement("legend");
+        legend.textContent = f.label;
+        if (f.optional) {
+          const badge = document.createElement("span");
+          badge.className = "badge-opt";
+          badge.textContent = "Optional";
+          legend.appendChild(badge);
+        }
+        fs.appendChild(legend);
+
+        if (f.loadout) {
+          const bar = document.createElement("div");
+          bar.className = "loadout-bar";
+          bar.innerHTML = `
+            <div class="loadout-head">
+              <span>⚡ Your MVP Power Loadout</span>
+              <span class="loadout-count" id="loadoutCount">0 / 3 equipped</span>
+            </div>
+            <div class="loadout-slots" id="loadoutSlots"></div>
+          `;
+          fs.appendChild(bar);
+        }
+
+        if (f.type === "single" || f.type === "multi") {
+          const opts = document.createElement("div");
+          opts.className = "options";
+          f.opts.forEach(([ico, txt]) => {
+            const label = document.createElement("label");
+            label.className = "opt";
+            const inp = document.createElement("input");
+            inp.type = f.type === "single" ? "radio" : "checkbox";
+            inp.name = f.id;
+            inp.value = txt;
+            inp.checked = f.type === "single"
+              ? answers[f.id] === txt
+              : (answers[f.id] || []).includes(txt);
+
+            inp.addEventListener("change", () => {
+              showError("");
+              if (f.type === "multi") {
+                if (f.exclusiveOption) {
+                  if (inp.value === f.exclusiveOption && inp.checked) {
+                    opts.querySelectorAll("input").forEach((el) => {
+                      if (el !== inp) el.checked = false;
+                    });
+                  } else if (inp.value !== f.exclusiveOption && inp.checked) {
+                    opts.querySelectorAll("input").forEach((el) => {
+                      if (el.value === f.exclusiveOption) el.checked = false;
+                    });
+                  }
+                }
+                const selected = [...opts.querySelectorAll("input:checked")];
+                if (f.max && selected.length > f.max) {
+                  inp.checked = false;
+                  showError(`You can choose at most ${f.max} options here. Deselect one to swap.`);
+                  return;
+                }
+                answers[f.id] = selected.map((x) => x.value);
+                if (f.loadout) updateLoadoutBar(f);
+              } else {
+                answers[f.id] = inp.value;
+              }
+              saveDraft();
+            });
+
+            const card = document.createElement("span");
+            card.className = "opt-card";
+            card.innerHTML = `<span class="icon" aria-hidden="true">${ico}</span><span></span>`;
+            card.lastElementChild.textContent = txt;
+            label.append(inp, card);
+            opts.appendChild(label);
+          });
+          fs.appendChild(opts);
+          if (f.loadout) {
+            setTimeout(() => updateLoadoutBar(f), 0);
+          }
+        } else if (f.type === "rating") {
+          const scale = document.createElement("div");
+          scale.className = "scale";
+          [1, 2, 3, 4, 5].forEach((n) => {
+            const label = document.createElement("label");
+            const inp = document.createElement("input");
+            inp.type = "radio";
+            inp.name = f.id;
+            inp.value = String(n);
+            inp.checked = String(answers[f.id] || "") === String(n);
+            inp.setAttribute("aria-label", `${n} out of 5${n === 1 ? " (" + f.lowLabel + ")" : n === 5 ? " (" + f.highLabel + ")" : ""}`);
+            inp.addEventListener("change", () => {
+              answers[f.id] = Number(inp.value);
+              showError("");
+              saveDraft();
+            });
+            const btn = document.createElement("span");
+            btn.className = "scale-btn";
+            const endLbl = n === 1 ? f.lowLabel : (n === 5 ? f.highLabel : "\u00a0");
+            btn.innerHTML = `<span class="scale-num">${n}</span><span class="scale-lbl">${endLbl}</span>`;
+            label.append(inp, btn);
+            scale.appendChild(label);
+          });
+          fs.appendChild(scale);
+          const sub = document.createElement("span");
+          sub.className = "sub";
+          sub.textContent = f.legend;
+          fs.appendChild(sub);
+        }
+
+        content.appendChild(fs);
+      } else {
+        const wrap = document.createElement("div");
+        wrap.className = "field";
+        const label = document.createElement("label");
+        label.htmlFor = `field_${f.id}`;
+        label.textContent = f.label;
+        if (f.optional) {
+          const badge = document.createElement("span");
+          badge.className = "badge-opt";
+          badge.textContent = "Optional";
+          label.appendChild(badge);
+        }
+        const el = document.createElement(f.type === "textarea" ? "textarea" : "input");
+        el.id = `field_${f.id}`;
+        if (f.type !== "textarea") el.type = "text";
+        el.placeholder = f.placeholder || "";
+        if (f.maxLength) el.maxLength = f.maxLength;
+        el.value = answers[f.id] || "";
+
+        const counter = document.createElement("div");
+        counter.className = "char-count";
+        const updateCount = () => {
+          if (f.maxLength) counter.textContent = `${el.value.length} / ${f.maxLength}`;
+        };
+        updateCount();
+
+        el.addEventListener("input", () => {
+          answers[f.id] = el.value;
+          updateCount();
+          saveDraft();
+        });
+
+        wrap.append(label, el, counter);
+        content.appendChild(wrap);
+      }
+    });
+
+    trackEvent("stage_viewed", q.stageNum, { stage_name: q.tag });
+    $("heading").focus({ preventScroll: true });
+  }
+
+  function validateCurrentStage() {
+    const q = QUESTIONS[stage];
+    for (const f of q.fields) {
+      if (f.optional) continue;
+      if (f.type === "single" && !answers[f.id]) {
+        return `Please choose an option for: "${f.label}"`;
+      }
+      if (f.type === "rating" && !answers[f.id]) {
+        return "Please select a rating from 1 to 5 for each item on this level.";
+      }
+      if (f.type === "multi") {
+        const chosen = answers[f.id] || [];
+        if (f.min && f.max && f.min === f.max && chosen.length !== f.min) {
+          return `Please equip exactly ${f.min} powers (${chosen.length} / ${f.min} selected).`;
+        }
+        if (f.min && chosen.length < f.min) {
+          return `Please choose at least ${f.min} option for: "${f.label}"`;
+        }
+        if (f.max && chosen.length > f.max) {
+          return `Please choose at most ${f.max} options for: "${f.label}"`;
+        }
+      }
+    }
+    return "";
+  }
+
+  function showCompletionScreen(message) {
+    $("thanks").textContent = message;
+    $("explorerIdDisplay").textContent = anonId;
+
+    const chips = $("equippedSummary");
+    chips.innerHTML = "";
+    (answers.top_features || []).forEach((feat) => {
+      const chip = document.createElement("span");
+      chip.className = "summary-chip";
+      chip.textContent = `⚡ ${feat}`;
+      chips.appendChild(chip);
+    });
+
+    $("survey").classList.add("hidden");
+    $("done").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function fetchWithTimeout(url, options, timeoutMs) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, Object.assign({}, options, { signal: controller.signal }));
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // Event listeners
+  $("start").addEventListener("click", () => {
+    startedAtMs = Date.now();
+    trackEvent("survey_started", 0, {});
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  $("back").addEventListener("click", () => {
+    if (stage > 0) {
+      stage--;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  $("next").addEventListener("click", async () => {
+    const errMsg = validateCurrentStage();
+    if (errMsg) {
+      showError(errMsg);
+      return;
+    }
+    const currentStageNum = QUESTIONS[stage].stageNum;
+    trackEvent("stage_completed", currentStageNum, { stage_name: QUESTIONS[stage].tag });
+
+    if (stage < QUESTIONS.length - 1) {
+      stage++;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    // Final submission
+    $("next").disabled = true;
+    $("next").textContent = "Submitting…";
+    showError("");
+
+    const slowTimer = setTimeout(() => {
+      $("submitStatus").textContent = "Connecting to the research server (free-tier servers can take ~20–40s to wake up)…";
+    }, 3500);
+
+    const durationSeconds = startedAtMs
+      ? Math.max(1, Math.min(86400, Math.round((Date.now() - startedAtMs) / 1000)))
+      : null;
+
+    const cleanAnswers = Object.assign({}, answers, {
+      permission_concerns: Array.isArray(answers.permission_concerns) ? answers.permission_concerns : []
+    });
+
+    const payload = {
+      respondent_id: anonId,
+      answers: cleanAnswers,
+      survey_version: CFG.SURVEY_VERSION,
+      privacy_notice_version: CFG.PRIVACY_NOTICE_VERSION,
+      duration_seconds: durationSeconds,
+      utm: utm,
+      website: ($("hpWebsite") && $("hpWebsite").value) || ""
+    };
+
+    try {
+      const resp = await fetchWithTimeout(
+        `${API_BASE}/api/responses`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        },
+        55000
+      );
+      clearTimeout(slowTimer);
+      $("submitStatus").textContent = "";
+
+      if (resp.status === 201 || resp.ok) {
+        localStorage.removeItem("survey_draft_v2");
+        localStorage.setItem("survey_submitted_v2", "1");
+        showCompletionScreen("Thank you — your anonymous survey response has been securely recorded.");
+        return;
+      }
+
+      if (resp.status === 409) {
+        localStorage.removeItem("survey_draft_v2");
+        localStorage.setItem("survey_submitted_v2", "1");
+        showCompletionScreen("Your response was already recorded earlier — thank you for participating!");
+        return;
+      }
+
+      let serverDetail = "The server could not save your response. Please try again.";
+      try {
+        const body = await resp.json();
+        if (body && typeof body.detail === "string") serverDetail = body.detail;
+      } catch (_) {}
+
+      trackEvent("survey_error", 7, { error_code: `http_${resp.status}` });
+      showError(serverDetail);
+      $("next").disabled = false;
+      $("next").textContent = "Retry submission →";
+    } catch (err) {
+      clearTimeout(slowTimer);
+      $("submitStatus").textContent = "";
+      trackEvent("survey_error", 7, { error_code: err && err.name === "AbortError" ? "timeout" : "network" });
+      showError(
+        "We couldn't reach the research server right now. Your answers are still kept on this screen — please tap 'Retry submission' in a few seconds."
+      );
+      $("next").disabled = false;
+      $("next").textContent = "Retry submission →";
+    }
+  });
+
+  // Optional Beta Signup (strictly separate endpoint & table)
+  $("betaSubmit").addEventListener("click", async () => {
+    const email = $("betaEmail").value.trim();
+    const consent = $("betaConsent").checked;
+    const statusEl = $("betaStatus");
+    statusEl.style.color = "var(--accent2)";
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      statusEl.style.color = "var(--danger)";
+      statusEl.textContent = "Please enter a valid email address, or choose 'No thanks, I'm done'.";
+      return;
+    }
+    if (!consent) {
+      statusEl.style.color = "var(--danger)";
+      statusEl.textContent = "Please tick the explicit consent checkbox before joining the optional tester list.";
+      return;
+    }
+
+    $("betaSubmit").disabled = true;
+    $("betaSubmit").textContent = "Joining…";
+    statusEl.textContent = "";
+
+    try {
+      const resp = await fetchWithTimeout(
+        `${API_BASE}/api/beta-signups`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: email,
+            consent: true,
+            privacy_notice_version: CFG.PRIVACY_NOTICE_VERSION,
+            source: utm.utm_source || "direct",
+            utm: utm,
+            website: ($("hpWebsite") && $("hpWebsite").value) || ""
+          })
+        },
+        45000
+      );
+
+      if (resp.ok) {
+        const data = await resp.json();
+        trackEvent("beta_signup_submitted", 7, {});
+        statusEl.style.color = "var(--good)";
+        statusEl.textContent = data.already_registered
+          ? "This email is already on the optional tester list. Thank you!"
+          : "You're on the optional prototype tester list. Thank you!";
+        $("betaEmail").value = "";
+        $("betaConsent").checked = false;
+        $("betaSubmit").textContent = "Joined ✓";
+        return;
+      }
+
+      let msg = "Could not register right now. Please try again.";
+      try {
+        const errBody = await resp.json();
+        if (errBody && typeof errBody.detail === "string") msg = errBody.detail;
+      } catch (_) {}
+      statusEl.style.color = "var(--danger)";
+      statusEl.textContent = msg;
+      $("betaSubmit").disabled = false;
+      $("betaSubmit").textContent = "Join the optional tester list";
+    } catch (_) {
+      statusEl.style.color = "var(--danger)";
+      statusEl.textContent = "Unable to reach the server right now. Please try again in a moment.";
+      $("betaSubmit").disabled = false;
+      $("betaSubmit").textContent = "Join the optional tester list";
+    }
+  });
+
+  $("copyIdBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(anonId);
+      $("copyIdBtn").textContent = "Copied ✓";
+      setTimeout(() => { $("copyIdBtn").textContent = "Copy ID"; }, 2000);
+    } catch (_) {
+      $("copyIdBtn").textContent = "Select & copy above";
+    }
+  });
+
+  $("finish").addEventListener("click", () => {
+    $("betaCard").classList.add("hidden");
+    $("finish").classList.add("hidden");
+    $("thanks").textContent = "All set! Thank you for sharing your honest perspective on offline personal AI.";
+  });
+
+  // Privacy modal wiring
+  $("noticeVersionLabel").textContent = CFG.PRIVACY_NOTICE_VERSION;
+  $("contactEmailLabel").textContent = CFG.CONTACT_EMAIL;
+  const modal = $("privacyModal");
+  const openModal = () => {
+    if (typeof modal.showModal === "function") modal.showModal();
+  };
+  $("openPrivacy").addEventListener("click", openModal);
+  $("footerPrivacy").addEventListener("click", openModal);
+  $("closePrivacy").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.close();
+  });
+
+  warmUpBackend();
+})();
+</script>
+</body>
+</html>
