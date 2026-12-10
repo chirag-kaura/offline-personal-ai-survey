@@ -32,7 +32,13 @@
 
 ## 2. Local End-to-End Browser Verification
 
-*(Pending execution — will be updated immediately after local browser walkthrough and live production verification.)*
+**Result:** **PASS** (Mobile `390x844` survey + Desktop `1280x900` Streamlit admin dashboard; 0 console errors)
+
+- **Intro & Privacy Notice (Mobile `390x844`):** Verified campaign identity (`YOUR PHONE. YOUR AI. YOUR RULES.`), headline (`GIVE YOUR PHONE A SUPERPOWER.`), supporting message, zero horizontal overflow, and accessible Privacy & Data Notice modal open/close.
+- **Levels 1–7 Flow:** Verified all 7 levels, Level 4 exact-3 loadout validation (blocked at 2/3, passed at 3/3 with live slot display), Level 5 optional text inputs, Level 6 likelihood scale endpoints (`Very unlikely` to `Very likely`), and Level 7 submission.
+- **Completion & Optional Beta Signup:** Verified Founding Explorer badge, 3 equipped powers summary, Explorer ID display, consent enforcement (blocked submission without unchecked consent box), and successful separate beta registration (`qa.beta@example.com`).
+- **Admin Dashboard (`http://127.0.0.1:8501`):** Verified login lock screen before auth, successful unlock via `X-Admin-Token`, accurate KPI metrics (`Starts = 1`, `Completed = 1`, `Beta Signups = 1`), LinkedIn UTM campaign attribution, MVP Prioritization Engine rendering with separate Privacy Constraint Gate, and zero beta email exposure anywhere on the dashboard.
+- **UI Polish Applied After QA:** Split the 6 Overview KPI metrics into two 3-column rows and moved the MVP chart legend below the plot with `automargin=True` to eliminate truncation/overlap at `1280x900`.
 
 ---
 

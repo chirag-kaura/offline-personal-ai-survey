@@ -244,22 +244,24 @@ tabs = st.tabs(
 # =====================================================================
 with tabs[0]:
     st.subheader("A. Campaign Overview")
-    c1, c2, c3, c4, c5, c6 = st.columns(6)
-    c1.metric("Total Survey Starts", ov["total_starts"])
-    c2.metric("Completed Responses", ov["completed_responses"])
+    r1c1, r1c2, r1c3 = st.columns(3)
+    r1c1.metric("Total Survey Starts", ov["total_starts"])
+    r1c2.metric("Completed Responses", ov["completed_responses"])
     comp_rate = (
         f"{ov['completion_rate_pct']:.1f}% (n={ov['completed_responses']}/{ov['total_starts']})"
         if ov["completion_rate_pct"] is not None
         else "Filtered"
     )
-    c3.metric("Completion Rate", comp_rate)
-    c4.metric(
+    r1c3.metric("Completion Rate", comp_rate)
+
+    r2c1, r2c2, r2c3 = st.columns(3)
+    r2c1.metric(
         "Avg Completion Time",
         _fmt_duration(ov["avg_duration_seconds"]),
         help=f"Median: {_fmt_duration(ov['median_duration_seconds'])} (n={ov['duration_sample_size']})",
     )
-    c5.metric("Optional Beta Signups", ov["beta_signups"])
-    c6.metric(
+    r2c2.metric("Optional Beta Signups", ov["beta_signups"])
+    r2c3.metric(
         "Beta Conversion",
         f"{ov['beta_conversion_pct']:.1f}% (n={ov['beta_signups']}/{ov['completed_responses']})"
         if ov["completed_responses"]
@@ -648,9 +650,22 @@ with tabs[6]:
             y="Capability",
             color="SEPARATE Privacy Constraint Gate",
             orientation="h",
-            title="Calculated MVP Priority Score Colored by Independent Privacy Constraint Gate",
+            title="MVP Priority Score vs. Independent Privacy Constraint Gate",
         )
-        fig_mvp.update_layout(height=420, yaxis_title="")
+        fig_mvp.update_layout(
+            height=480,
+            yaxis_title="",
+            yaxis=dict(automargin=True),
+            margin=dict(l=20, r=20, t=55, b=110),
+            legend=dict(
+                title_text="Privacy Gate",
+                orientation="h",
+                yanchor="top",
+                y=-0.18,
+                xanchor="left",
+                x=0,
+            ),
+        )
         st.plotly_chart(fig_mvp, use_container_width=True)
 
     st.markdown("#### Suggested Decisions (Tentative — Review Sample Size)")
