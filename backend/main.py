@@ -361,6 +361,99 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
             headers={"Content-Disposition": f'attachment; filename="{filename}"'},
         )
 
+    @app.get("/api/admin/beta-signups")
+    def list_beta_signups(
+        request: Request,
+        x_admin_token: str = Header(default="", alias="X-Admin-Token"),
+        start_date: Optional[date] = Query(default=None),
+        end_date: Optional[date] = Query(default=None),
+        utm_source: Optional[str] = Query(default=None),
+    ):
+        """Return opted-in beta tester emails for authorized admins (strictly separate from survey answers)."""
+        limiter.check(request, "admin", cfg.rate_limit_admin_per_min)
+        verify_admin_token(x_admin_token, cfg.admin_token)
+
+        rows = db.fetch_beta_signups_full()
+        filtered = []
+        for r in rows:
+            dt = datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")).astimezone(timezone.utc).date()
+            src = (r.get("source") or "direct").strip().lower()
+            if start_date and dt < start_date:
+                continue
+            if end_date and dt > end_date:
+                continue
+            if utm_source and src != utm_source.strip().lower():
+                continue
+            filtered.append(r)
+
+        _log_event(logger, "admin_beta_list_viewed", count=len(filtered))
+        return {"total": len(filtered), "signups": filtered}
+
+    @app.get("/api/admin/export/beta-signups.csv")
+    def export_beta_signups_csv(
+        request: Request,
+        x_admin_token: str = Header(default="", alias="X-Admin-Token"),
+        start_date: Optional[date] = Query(default=None),
+        end_date: Optional[date] = Query(default=None),
+        utm_source: Optional[str] = Query(default=None),
+    ):
+        """Export opted-in beta tester list as CSV for authorized admins."""
+        limiter.check(request, "admin", cfg.rate_limit_admin_per_min)
+        verify_admin_token(x_admin_token, cfg.admin_token)
+
+        def _csv_safe(val: Optional[str]) -> str:
+            text = val or ""
+            if text and text[0] in ("=", "+", "-", "@", "\t", "\r"):
+                return "'" + text
+            return text
+
+        rows = db.fetch_beta_signups_full()
+        buf = io.StringIO()
+        fieldnames = [
+            "id",
+            "email",
+            "consent",
+            "consent_timestamp",
+            "source",
+            "utm_medium",
+            "utm_campaign",
+            "utm_content",
+            "created_at",
+        ]
+        writer = csv.DictWriter(buf, fieldnames=fieldnames)
+        writer.writeheader()
+
+        for r in rows:
+            dt = datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")).astimezone(timezone.utc).date()
+            src = (r.get("source") or "direct").strip().lower()
+            if start_date and dt < start_date:
+                continue
+            if end_date and dt > end_date:
+                continue
+            if utm_source and src != utm_source.strip().lower():
+                continue
+            writer.writerow(
+                {
+                    "id": r["id"],
+                    "email": _csv_safe(r["email"]),
+                    "consent": r["consent"],
+                    "consent_timestamp": r["consent_timestamp"],
+                    "source": _csv_safe(src),
+                    "utm_medium": _csv_safe(r.get("utm_medium")),
+                    "utm_campaign": _csv_safe(r.get("utm_campaign")),
+                    "utm_content": _csv_safe(r.get("utm_content")),
+                    "created_at": r["created_at"],
+                }
+            )
+
+        buf.seek(0)
+        filename = f"beta_testers_private_{datetime.now(timezone.utc).strftime('%Y%m%d')}.csv"
+        return StreamingResponse(
+            iter([buf.getvalue()]),
+            media_type="text/csv; charset=utf-8",
+            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        )
+
     @app.delete("/api/admin/responses/{respondent_id}")
     def delete_respondent_data(
         respondent_id: str,

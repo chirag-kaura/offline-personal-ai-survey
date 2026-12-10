@@ -73,6 +73,41 @@ def _fetch_csv(api_url: str, token: str, params: dict[str, str]) -> bytes:
     return resp.content
 
 
+def _fetch_beta_signups(api_url: str, token: str, params: dict[str, str]) -> dict[str, Any]:
+    beta_params = {k: v for k, v in params.items() if k in {"start_date", "end_date", "utm_source"}}
+    resp = requests.get(
+        f"{api_url.rstrip('/')}/api/admin/beta-signups",
+        headers={"X-Admin-Token": token},
+        params=beta_params,
+        timeout=30,
+    )
+    resp.raise_for_status()
+    return resp.json()
+
+
+def _fetch_beta_csv(api_url: str, token: str, params: dict[str, str]) -> bytes:
+    beta_params = {k: v for k, v in params.items() if k in {"start_date", "end_date", "utm_source"}}
+    resp = requests.get(
+        f"{api_url.rstrip('/')}/api/admin/export/beta-signups.csv",
+        headers={"X-Admin-Token": token},
+        params=beta_params,
+        timeout=30,
+    )
+    resp.raise_for_status()
+    return resp.content
+
+
+def _delete_beta_email(api_url: str, token: str, email: str) -> dict[str, Any]:
+    resp = requests.delete(
+        f"{api_url.rstrip('/')}/api/admin/beta-signups",
+        headers={"X-Admin-Token": token},
+        params={"email": email},
+        timeout=30,
+    )
+    resp.raise_for_status()
+    return resp.json()
+
+
 def _fmt_duration(seconds: Optional[float]) -> str:
     if seconds is None:
         return "—"
@@ -236,6 +271,7 @@ tabs = st.tabs(
         "G. Campaign Performance",
         "H. Qualitative Feedback",
         "🎯 MVP Prioritization Engine",
+        "📬 Beta Testers (Private)",
     ]
 )
 
@@ -474,7 +510,10 @@ with tabs[3]:
             "Beta Signup / Completed Survey",
             f"{proto['beta_conversion_pct']:.1f}%" if proto["sample_size"] else "—",
         )
-        st.info("Privacy safeguard: Beta tester email addresses are intentionally excluded from this dashboard.")
+        st.info(
+            "Privacy safeguard: Beta tester emails are kept separate from analytics and live in the dedicated "
+            "**📬 Beta Testers (Private)** tab."
+        )
 
 
 # =====================================================================
@@ -682,3 +721,80 @@ with tabs[6]:
             f"1) **{top3[0]}**, 2) **{top3[1]}**, 3) **{top3[2]}**. "
             "Validate each candidate against its independent Privacy Constraint Gate before prototyping."
         )
+
+
+# =====================================================================
+# TAB 8: DEDICATED PRIVATE BETA TESTER EMAIL LIST
+# =====================================================================
+with tabs[7]:
+    st.subheader("📬 Opted-In Beta Testers (Private Contact List)")
+    st.info(
+        "🔒 **Privacy Boundary:** This list comes from the separate `beta_signups` table and cannot be linked "
+        "to any individual survey response. Only users who ticked explicit consent appear here. "
+        "Do not include this screen in public reports."
+    )
+
+    reveal_emails = st.checkbox(
+        "Reveal opted-in beta tester email addresses (unchecked by default for safe screen-sharing)",
+        value=False,
+    )
+
+    if reveal_emails:
+        try:
+            beta_payload = _fetch_beta_signups(api_url, admin_token, query_params)
+            signups = beta_payload.get("signups", [])
+            st.metric("Opted-In Beta Testers Matching Filters", beta_payload.get("total", len(signups)))
+
+            if signups:
+                df_beta = pd.DataFrame(signups)[
+                    ["email", "consent", "consent_timestamp", "source", "utm_campaign", "created_at"]
+                ].rename(
+                    columns={
+                        "email": "Email Address",
+                        "consent": "Explicit Consent",
+                        "consent_timestamp": "Consent Timestamp (UTC)",
+                        "source": "Source",
+                        "utm_campaign": "Campaign",
+                        "created_at": "Signed Up (UTC)",
+                    }
+                )
+                st.dataframe(df_beta, use_container_width=True, hide_index=True)
+
+                beta_csv_bytes = _fetch_beta_csv(api_url, admin_token, query_params)
+                st.download_button(
+                    label="⬇️ Download Beta Testers CSV (Private)",
+                    data=beta_csv_bytes,
+                    file_name="beta_testers_private.csv",
+                    mime="text/csv",
+                    type="primary",
+                )
+
+                with st.expander("Copy comma-separated email list (for BCC invite)"):
+                    st.code(", ".join(s["email"] for s in signups), language="text")
+            else:
+                st.info("No opted-in beta tester signups match the current filters yet.")
+
+            st.divider()
+            st.markdown("#### Unsubscribe / Delete a Beta Tester Email")
+            with st.form("delete_beta_form"):
+                del_email = st.text_input("Email to permanently remove", placeholder="user@example.com")
+                del_btn = st.form_submit_button("Remove Email from Beta List")
+                if del_btn:
+                    if not del_email.strip():
+                        st.warning("Enter an email address to remove.")
+                    else:
+                        try:
+                            res = _delete_beta_email(api_url, admin_token, del_email.strip())
+                            if res.get("deleted", 0) > 0:
+                                st.success(f"Removed `{del_email.strip().lower()}` from beta_signups.")
+                                st.session_state.pop("initial_summary", None)
+                                st.rerun()
+                            else:
+                                st.warning("That email was not found in beta_signups.")
+                        except Exception as exc:
+                            st.error(f"Could not delete email: {exc}")
+        except Exception as exc:
+            st.error(f"Could not load beta testers list: {exc}")
+    else:
+        st.metric("Total Opted-In Beta Testers (Hidden)", proto["beta_signups"])
+        st.caption("Tick the box above to view or export the opted-in beta tester email list.")

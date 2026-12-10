@@ -15,10 +15,13 @@ def test_unauthorized_admin_requests_blocked(client: TestClient):
     # Missing token
     assert client.get("/api/admin/summary").status_code == 401
     assert client.get("/api/admin/export/responses.csv").status_code == 401
+    assert client.get("/api/admin/beta-signups").status_code == 401
+    assert client.get("/api/admin/export/beta-signups.csv").status_code == 401
     assert client.delete("/api/admin/responses/explorer-123456").status_code == 401
 
     # Wrong token
     assert client.get("/api/admin/summary", headers={"X-Admin-Token": "wrong-token"}).status_code == 401
+    assert client.get("/api/admin/beta-signups", headers={"X-Admin-Token": "wrong-token"}).status_code == 401
 
 
 def test_authorized_admin_headers_include_no_store(client: TestClient):

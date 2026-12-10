@@ -481,6 +481,41 @@ class Database:
             for r in rows
         ]
 
+    def fetch_beta_signups_full(self) -> list[dict[str, Any]]:
+        """Fetch opted-in beta tester contact records for authorized admin export only.
+
+        Strictly isolated from survey_responses (no respondent_id or answer data).
+        """
+        query = """
+            SELECT id, email, consent, consent_timestamp, privacy_notice_version,
+                   source, utm_medium, utm_campaign, utm_content, created_at
+            FROM beta_signups
+            ORDER BY created_at DESC
+        """
+        with self.connect() as conn:
+            if self.is_postgres:
+                with conn.cursor() as cur:
+                    cur.execute(query)
+                    rows = cur.fetchall()
+            else:
+                rows = [dict(r) for r in conn.execute(query).fetchall()]
+
+        return [
+            {
+                "id": r["id"],
+                "email": r["email"],
+                "consent": bool(r["consent"]),
+                "consent_timestamp": _normalize_ts(r["consent_timestamp"]),
+                "privacy_notice_version": r["privacy_notice_version"],
+                "source": r["source"],
+                "utm_medium": r["utm_medium"],
+                "utm_campaign": r["utm_campaign"],
+                "utm_content": r["utm_content"],
+                "created_at": _normalize_ts(r["created_at"]),
+            }
+            for r in rows
+        ]
+
     def fetch_events(self) -> list[dict[str, Any]]:
         query = """
             SELECT id, respondent_id, event_name, survey_stage, event_timestamp,

@@ -151,3 +151,37 @@ def test_admin_deletion_endpoints(client: TestClient):
     summary = client.get("/api/admin/summary", headers={"X-Admin-Token": TEST_ADMIN_TOKEN}).json()
     assert summary["overview"]["completed_responses"] == 0
     assert summary["overview"]["beta_signups"] == 0
+
+
+def test_admin_beta_signups_list_and_csv_export(client: TestClient):
+    assert (
+        client.post(
+            "/api/beta-signups",
+            json={
+                "email": "early.tester@example.com",
+                "consent": True,
+                "source": "linkedin",
+                "utm": {"utm_source": "linkedin", "utm_campaign": "launch"},
+            },
+        ).status_code
+        == 201
+    )
+
+    # Dedicated private beta endpoints return opted-in tester email with valid admin token
+    r_list = client.get("/api/admin/beta-signups", headers={"X-Admin-Token": TEST_ADMIN_TOKEN})
+    assert r_list.status_code == 200
+    body = r_list.json()
+    assert body["total"] == 1
+    assert body["signups"][0]["email"] == "early.tester@example.com"
+    assert body["signups"][0]["consent"] is True
+    assert body["signups"][0]["source"] == "linkedin"
+
+    r_csv = client.get("/api/admin/export/beta-signups.csv", headers={"X-Admin-Token": TEST_ADMIN_TOKEN})
+    assert r_csv.status_code == 200
+    assert "early.tester@example.com" in r_csv.text
+
+    # General analytics summary and survey CSV STILL never leak beta emails
+    r_summary = client.get("/api/admin/summary", headers={"X-Admin-Token": TEST_ADMIN_TOKEN})
+    assert "early.tester@example.com" not in r_summary.text
+    r_resp_csv = client.get("/api/admin/export/responses.csv", headers={"X-Admin-Token": TEST_ADMIN_TOKEN})
+    assert "early.tester@example.com" not in r_resp_csv.text
