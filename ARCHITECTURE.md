@@ -5,16 +5,16 @@
 ```mermaid
 flowchart LR
     U["Respondent Mobile / Desktop Browser<br/>(LinkedIn, Instagram, WhatsApp UTM links)"]
-    NF["Netlify Static Hosting (HTTPS)<br/>frontend/index.html + config.js"]
+    FE["Render Static Site CDN (HTTPS, Always-On)<br/>frontend/index.html + config.js"]
     API["Render Web Service (HTTPS)<br/>FastAPI Backend (backend/main.py)"]
     DB[("Supabase PostgreSQL (TLS)<br/>survey_responses | beta_signups | analytics_events")]
     ADM["Streamlit Community Cloud (Private)<br/>Founder Control Room (admin/dashboard.py)"]
     F["Authorized Researcher / Founder"]
 
-    U -->|"HTTPS GET"| NF
+    U -->|"HTTPS GET"| FE
     U -->|"HTTPS POST /api/events<br/>POST /api/responses<br/>POST /api/beta-signups"| API
     API -->|"Parameterized SQL (psycopg3)<br/>SSL Required"| DB
-    F -->|"Password / Token Auth"| ADM
+    F -->|"Private Invite + Token Auth"| ADM
     ADM -->|"HTTPS GET /api/admin/summary<br/>GET /api/admin/export/responses.csv<br/>Header: X-Admin-Token"| API
 ```
 
@@ -23,7 +23,8 @@ flowchart LR
 ## 2. Component Responsibilities & Security Boundaries
 
 ### 2.1 Public Survey Frontend (`frontend/`)
-- **Platform:** Netlify Static Site (HTTPS enforced, custom headers via `frontend/_headers` & `netlify.toml`).
+- **Platform:** **Render Static Site** (`https://offline-personal-ai-survey.onrender.com`, Free $0/mo always-on global CDN, automatic HTTPS, custom HTTP security headers).
+  - *Architecture Note:* Pivoted from Netlify to Render Static Site because Netlify account login was unavailable, while Render Static Sites offer always-on HTTPS CDN hosting ($0/mo, no spin-down, 5 GB/mo Hobby workspace bandwidth, native security headers, and zero deploy-credit depletion). `netlify.toml` remains included if migrating later.
 - **Design:** Zero external JS/CSS frameworks; fast single-page 7-level mobile-first experience (< 35 KB uncompressed).
 - **Privacy boundary:**
   - Contains **zero** admin tokens, database keys, or backend secrets.
@@ -65,5 +66,5 @@ flowchart LR
 |---|---|---|---|
 | **Supabase** | 500 MB PostgreSQL, 5 GB egress/mo, max 2 active projects | Persistent storage; pauses after **7 days of zero DB activity** (unpausable in dashboard) | Use Supabase Pooler (`sslmode=require`, `prepare_threshold=None`); periodic campaign traffic or weekly health check keeps DB active during campaign. |
 | **Render** | 750 free instance hrs/mo | Web services **spin down after 15 min idle** (~20–50s cold start). Render free Postgres expires in 30 days (not used!). | Frontend fires a silent `GET /health` warm-up ping on intro load and uses a 55s timeout with friendly cold-start messaging + retry on Stage 7. |
-| **Netlify** | 300 monthly credits (15/prod deploy, 20/GB bandwidth, 2/10k req) | Static CDN, always-on HTTPS; pauses if credits hit 300 | Tiny static bundle (~30 KB) supports tens of thousands of visits well within 300 credits; minimize unnecessary production redeploys. |
+| **Render Static Site** | $0/mo always-free hosting, 5 GB/mo shared Hobby workspace outbound bandwidth ($0.15/GB overage on paid plans), 2 custom domains | **Always-on global CDN** (no spin-down), automatic HTTPS, native custom security headers | Tiny ~30 KB static survey bundle supports ~160,000+ monthly page loads within 5 GB; zero deploy credit limits. |
 | **Streamlit Cloud** | 1 private app (or password/token-gated), 690 MB–2.7 GB RAM | Sleeps after **12 hours of inactivity** (wakes on click) | Acceptable for internal founder analytics; always backed by `ADMIN_TOKEN` login gate. |

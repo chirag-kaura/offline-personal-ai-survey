@@ -39,12 +39,16 @@ This guide covers end-to-end deployment, redeploy, rollback, backup, export, and
    - `APP_ENV`: `production`
 3. Wait for deploy to complete and verify `GET https://<render-service>.onrender.com/health` returns `{"ok": true, "database": "connected", "engine": "postgresql", ...}`.
 
-### Phase D — Static Frontend on Netlify
+### Phase D — Static Frontend on Render Static Site (Deployed; Netlify Alternative Supported)
 1. Update `API_BASE` and `CONTACT_EMAIL` in [`frontend/config.js`](file:///e:/Praxis/offline_personal_ai_survey_starter/frontend/config.js) to your Render HTTPS URL (no trailing slash) and real operator email, then commit & push.
-2. In Netlify, click **Add new site** → **Import an existing project** → select the GitHub repository.
-   - `netlify.toml` sets `publish = "frontend"` and security headers automatically.
-3. Copy the live Netlify HTTPS URL (`https://<your-site>.netlify.app`).
-4. Return to Render → **Environment** → set `CORS_ORIGINS` to `https://<your-site>.netlify.app` and redeploy.
+2. In Render, click **New +** → **Static Site** → connect `chirag-kaura/offline-personal-ai-survey`:
+   - Branch: `main`
+   - Build Command: *(blank)*
+   - Publish Directory: `frontend`
+   - Headers (`/*`): `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`
+3. Copy the live HTTPS URL (`https://offline-personal-ai-survey.onrender.com`).
+4. Return to Render Backend → **Environment** → verify `CORS_ORIGINS` matches `https://offline-personal-ai-survey.onrender.com` exactly.
+   *(If you later prefer Netlify, `netlify.toml` and `frontend/_headers` are already configured for `publish = "frontend"`.)*
 
 ### Phase E — Private Admin Dashboard on Streamlit Community Cloud
 1. Go to [share.streamlit.io](https://share.streamlit.io/) → **Create app** → connect the GitHub repository:

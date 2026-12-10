@@ -42,6 +42,20 @@
 
 ---
 
-## 3. Production End-to-End Verification
+## 3. Production End-to-End Verification (Live Deployment)
 
-*(Pending cloud deployment — will be updated after Supabase, Render, Netlify, and Streamlit Community Cloud are live and tested.)*
+**Result:** **PASS** (2026-12-10 — Live HTTPS stack: Render Static Site + Render FastAPI + Supabase PostgreSQL + Private Streamlit Community Cloud)
+
+| Check | Target | Verified Result |
+|---|---|---|
+| Public Survey HTTPS & Mobile Layout (`390x844`) | `https://offline-personal-ai-survey.onrender.com/?utm_source=linkedin&utm_medium=social&utm_campaign=launch` | **PASS** — HTTP 200, 0 console errors, 0 horizontal overflow (`374.67px <= 390px`), security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`) |
+| Full 7-Stage Submission | `POST https://offline-personal-ai-survey-api.onrender.com/api/responses` | **PASS** — HTTP 201, Explorer ID `991d69f4-2a45-42a8-8589-674dd9ce0908` |
+| Supabase PostgreSQL Persistence | `survey_responses`, `beta_signups`, `analytics_events` (`zfyvzqmonykwyukfgopx`, `ap-south-1`) | **PASS** — Verified directly via `psycopg`: response row + UTM `('linkedin', 'social', 'launch')`, separate beta row (`consent=True`), 17 deduplicated milestone events (`survey_started: 1`, `stage_viewed: 7`, `stage_completed: 7`, `survey_submitted: 1`, `beta_signup_submitted: 1`), RLS enabled on all 3 tables |
+| Optional Beta Signup & Separation | `POST /api/beta-signups` | **PASS** — HTTP 201 with explicit consent; HTTP 400 when `consent=false`; zero beta emails exposed in dashboard or CSV export |
+| Live Private Admin Dashboard | `https://offline-personal-ai-survey-console.streamlit.app` | **PASS** — Private invite-only visibility + `ADMIN_TOKEN` gate; confirmed `Starts=1`, `Completed=1`, `Beta Signups=1`, `linkedin` UTM attribution, Levels 1–7 funnel, clean MVP chart with zero legend overlap, CSV download button present |
+| Live API Health & Production Hardening | `GET /health`, `GET /docs` | **PASS** — `/health` HTTP 200 (`database: connected`, `engine: postgresql`); `/docs` disabled (`404`) |
+| Duplicate & Invalid Payload Protection | `POST /api/responses` | **PASS** — Duplicate Explorer ID returned `409 Conflict`; invalid payload returned `422` |
+| Admin Access Restriction | `GET /api/admin/summary` | **PASS** — Missing token (`401`) and wrong token (`401`); authorized CSV export (`200`, excludes beta email) |
+| Restricted CORS | `OPTIONS /api/responses` | **PASS** — Allowed `https://offline-personal-ai-survey.onrender.com`; denied `https://evil-domain.example` |
+| Public Secret Leak Scan | Frontend HTML + `config.js` + GitHub repo | **PASS** — Zero secrets (`ADMIN_TOKEN`, DB password, Supabase pooler URI) present |
+| Live Deletion & Post-QA Cleanup | `DELETE /api/admin/responses/{id}`, `DELETE /api/admin/beta-signups` | **PASS** — Removed synthetic QA records (`responses_deleted: 1`, `events_deleted: 17`, `beta deleted: 1`); production tables verified clean (`0, 0, 0`) |

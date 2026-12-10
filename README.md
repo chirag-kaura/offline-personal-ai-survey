@@ -9,9 +9,17 @@ A production-hardened, mobile-first, seven-stage gamified market research survey
 
 ---
 
+## Live Production Deployment
+
+- **Public Survey (HTTPS):** https://offline-personal-ai-survey.onrender.com
+- **Backend API (HTTPS):** https://offline-personal-ai-survey-api.onrender.com
+- **API Health Check:** https://offline-personal-ai-survey-api.onrender.com/health
+- **Private Admin Dashboard:** https://offline-personal-ai-survey-console.streamlit.app *(Private invite-only + `ADMIN_TOKEN` login gate)*
+- **GitHub Repository:** https://github.com/chirag-kaura/offline-personal-ai-survey
+
 ## Architecture Overview
 
-- **Frontend (`frontend/`):** Static HTML/CSS/JS deployed on **Netlify** (HTTPS, zero third-party trackers, mobile-first 7-level experience, live 3-slot MVP loadout, UTM attribution, deduplicated funnel analytics, accessible Privacy & Data Notice).
+- **Frontend (`frontend/`):** Static HTML/CSS/JS deployed on **Render Static Site** (Free $0/mo always-on global CDN, automatic HTTPS, custom security headers; `netlify.toml` also retained if migrating to Netlify). Zero third-party trackers, mobile-first 7-level experience, live 3-slot MVP loadout, UTM attribution, deduplicated funnel analytics, accessible Privacy & Data Notice.
 - **Backend (`backend/`):** **FastAPI** service deployed on **Render** (strict Pydantic v2 validation, rate limiting, 32 KB payload cap, honeypot spam protection, restricted CORS, constant-time admin auth, structured PII-free JSON logs).
 - **Database (`db/schema.sql`):** Managed **Supabase PostgreSQL** with three strictly separated tables (`survey_responses`, `beta_signups`, `analytics_events`), analytics indexes, milestone deduplication, and RLS lockdown blocking public PostgREST access.
 - **Admin Dashboard (`admin/dashboard.py`):** Private **Streamlit** control room featuring Sections A–H (Overview & Drop-off Funnel, Demographics, Problem Discovery, Feature Demand, Privacy & Trust, Prototype Interest, UTM Campaign Performance, Qualitative Feedback), filters, anonymized CSV export, and the transparent **MVP Prioritization Engine** with independent Privacy Constraint Gates.

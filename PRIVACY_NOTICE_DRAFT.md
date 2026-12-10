@@ -38,7 +38,7 @@ We use your responses strictly for early-stage product research:
 
 ## 3. Where Data Is Stored & Processed
 
-- **Survey Frontend:** Served as static files over HTTPS via **Netlify**.
+- **Survey Frontend:** Served as static files over HTTPS via **Render Static Site** (global CDN).
 - **Survey API:** Processed over HTTPS via a **FastAPI** service hosted on **Render**.
 - **Database:** Stored in a managed **PostgreSQL** database hosted on **Supabase** with TLS encryption and Row-Level Security blocking all public database access.
 - **Separation of Beta Emails:** Optional beta emails are stored in a dedicated `beta_signups` table with **no link or foreign key** to the `survey_responses` table.
