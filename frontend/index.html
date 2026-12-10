@@ -335,44 +335,32 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
 <main class="shell">
   <header class="top">
     <div class="brand"><span class="brand-dot" aria-hidden="true"></span>YOUR PHONE. YOUR AI. YOUR RULES.</div>
-    <button type="button" class="privacy-btn" id="openPrivacy">🔒 Privacy &amp; Data Notice</button>
+    <button type="button" class="privacy-btn" id="openPrivacy">🔒 Privacy</button>
   </header>
 
   <!-- INTRO SCREEN -->
   <section class="hero" id="intro" aria-labelledby="heroHeading">
-    <div class="kicker">Concept Research Mission · 7 Short Levels</div>
+    <div class="kicker">Quick 2-Minute Survey · 7 Easy Steps</div>
     <h1 id="heroHeading">GIVE YOUR PHONE<br><span class="headline-accent">A SUPERPOWER.</span></h1>
     <p class="lead">What if your phone had an AI that understood how you work, helped manage your digital life and respected your privacy?</p>
 
     <div class="pills" aria-label="Survey overview">
-      <span class="pill">⚡ 7 quick levels</span>
-      <span class="pill">🎮 Pick your top 3 powers</span>
-      <span class="pill">🕒 ~3 minutes</span>
-      <span class="pill">🔓 No account needed</span>
+      <span class="pill">⚡ 7 quick taps</span>
+      <span class="pill">🎯 Pick your top 3</span>
+      <span class="pill">🕒 ~2 minutes</span>
+      <span class="pill">🔓 No sign-up</span>
     </div>
 
     <div class="research-banner">
-      <strong>Early concept research — not a finished product.</strong>
-      We are validating whether an offline-first personal AI assistant solves real everyday phone frustrations. Honest answers — including <em>"not interested"</em> — help us build the right thing (or avoid building the wrong one).
+      <strong>Early idea — not a live app yet.</strong>
+      We're asking what actually frustrates you on your phone so we build something truly useful. Honest answers — even <em>"not interested"</em> — help a lot.
     </div>
 
-    <button type="button" class="primary" id="start">Start the 7-level mission →</button>
+    <button type="button" class="primary" id="start">Start →</button>
 
     <p class="note">
-      No login or email required. Optional text questions can be skipped. Please do not enter passwords, Aadhaar/PAN, financial account numbers, private messages, or sensitive personal data.
+      No account or email needed. You can skip typing boxes. Please don't share passwords, bank details, or private info.
     </p>
-
-    <details class="privacy-box">
-      <summary>How your survey responses are handled (online research notice)</summary>
-      <ul class="privacy-list">
-        <li><strong>Online research form:</strong> Although we are researching an <em>offline-first</em> AI concept, this survey is hosted online and your submitted answers are sent over HTTPS to our research database — not stored offline.</li>
-        <li><strong>What we collect:</strong> Your anonymous survey answers, a random browser-generated Explorer ID (not linked to your name or email), stage completion progress, and optional campaign tags (e.g., LinkedIn, Instagram, WhatsApp). We do not collect IP addresses, browser fingerprints, or precise location.</li>
-        <li><strong>Why &amp; who accesses it:</strong> Used solely by the product research team via private token-protected analytics to understand smartphone frustrations and prioritize features.</li>
-        <li><strong>Storage &amp; retention:</strong> Stored in an encrypted managed PostgreSQL database (Supabase) via our HTTPS API (Render). Retained for up to 12 months after the research campaign closes, or deleted earlier on request.</li>
-        <li><strong>Optional beta email:</strong> If you choose to join the tester list at the end, your email requires a separate unchecked opt-in and is stored in a completely separate database table with no link to your survey answers.</li>
-        <li><strong>Deletion requests:</strong> After submitting, you will see your anonymous Explorer ID. You can request deletion of your answers or beta email at any time (see Privacy &amp; Data Notice).</li>
-      </ul>
-    </details>
   </section>
 
   <!-- SURVEY STAGES -->
@@ -414,28 +402,23 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
 
   <!-- COMPLETION & OPTIONAL BETA SIGNUP -->
   <section id="done" class="hero hidden" aria-labelledby="doneHeading">
-    <div class="kicker">Mission Complete · 7 of 7 Levels</div>
-    <h1 id="doneHeading">Your input<br><span class="headline-accent">shapes what gets built.</span></h1>
-    <p class="lead" id="thanks">Thank you — your anonymous answers have been securely recorded.</p>
+    <div class="kicker">All Done · 7 of 7</div>
+    <h1 id="doneHeading">Thank you!<br><span class="headline-accent">You helped shape this idea.</span></h1>
+    <p class="lead" id="thanks">Your answers are saved. Thanks for taking two minutes to share what matters to you.</p>
 
     <div class="reward">
       <span style="font-size:32px" aria-hidden="true">🏅</span>
       <div>
-        <b>Founding Explorer</b>
-        <div class="note" style="margin-top:4px">You helped identify real smartphone frustrations and privacy boundaries.</div>
-        <div class="summary-chips" id="equippedSummary" aria-label="Your chosen top 3 powers"></div>
+        <b>Your Top 3 Picks</b>
+        <div class="note" style="margin-top:4px">Here's what you chose as most useful for your phone:</div>
+        <div class="summary-chips" id="equippedSummary" aria-label="Your chosen top 3 picks"></div>
       </div>
     </div>
 
-    <div class="id-box">
-      <span>Anonymous Explorer ID (save only if you ever want to request deletion): <code id="explorerIdDisplay"></code></span>
-      <button type="button" class="ghost" id="copyIdBtn" style="min-height:34px;padding:4px 10px;font-size:12px">Copy ID</button>
-    </div>
-
     <div class="beta-card" id="betaCard">
-      <h2 style="font-size:19px;margin-top:0">Optional: Test an early prototype?</h2>
+      <h2 style="font-size:19px;margin-top:0">Want early access when it's ready?</h2>
       <p class="hint" style="margin-bottom:14px">
-        Completely optional. If you leave an email below, it is stored in a <strong>separate table</strong> and is never linked to your survey answers.
+        Completely optional. Your email is kept separate from your survey answers and never shared.
       </p>
 
       <div class="field" style="margin:12px 0">
@@ -445,10 +428,10 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
 
       <label class="consent" for="betaConsent">
         <input id="betaConsent" type="checkbox">
-        <span>I explicitly agree to be contacted about early prototype testing for this offline personal AI concept. I understand this is optional, separate from my anonymous survey answers, and I can withdraw at any time.</span>
+        <span>Yes, email me when an early version is ready to try. I can unsubscribe anytime.</span>
       </label>
 
-      <button type="button" class="primary" id="betaSubmit" style="margin-top:16px">Join the optional tester list</button>
+      <button type="button" class="primary" id="betaSubmit" style="margin-top:16px">Notify me</button>
       <p class="note" id="betaStatus" aria-live="polite" style="color:var(--accent2)"></p>
     </div>
 
@@ -458,28 +441,26 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
   </section>
 
   <footer class="footer">
-    YOUR PHONE. YOUR AI. YOUR RULES. · Early concept research · Online research form ·
-    <button type="button" id="footerPrivacy">Privacy &amp; Deletion Policy</button>
+    YOUR PHONE. YOUR AI. YOUR RULES. · Early idea survey ·
+    <button type="button" id="footerPrivacy">Privacy Policy</button>
   </footer>
 </main>
 
 <!-- PRIVACY MODAL -->
 <dialog class="privacy-modal" id="privacyModal" aria-labelledby="privacyModalTitle">
   <div class="modal-head">
-    <h3 id="privacyModalTitle">🔒 Privacy &amp; Data Notice</h3>
+    <h3 id="privacyModalTitle">🔒 How Your Answers Are Handled</h3>
     <button type="button" class="secondary" id="closePrivacy" style="min-height:38px;padding:6px 14px">Close</button>
   </div>
   <p class="note" style="margin-top:0">
-    Notice Version: <code id="noticeVersionLabel">2026-12-v1</code> · This survey is an <strong>online market research form</strong> for a proposed offline-first personal AI smartphone assistant (concept stage, not a released app).
+    Version <code id="noticeVersionLabel">2026-12-v1</code> · This is an <strong>online survey</strong> for an early offline-first phone AI idea (not a live app yet). Your answers are sent securely online so we can learn what to build.
   </p>
   <ul class="privacy-list">
-    <li><strong>Data collected:</strong> Anonymous responses to the 7 levels, a random client-generated Explorer ID, completion duration, non-identifying stage drop-off events, and campaign UTM tags if you arrived via a campaign link.</li>
-    <li><strong>What we do NOT collect:</strong> No names, phone numbers, Aadhaar/PAN, passwords, financial credentials, precise location, browser fingerprints, or stored IP addresses.</li>
-    <li><strong>Where data is stored:</strong> Frontend hosted on Render Static Site (HTTPS global CDN); HTTPS API hosted on Render (FastAPI); data persisted in managed PostgreSQL (Supabase) with strict access controls.</li>
-    <li><strong>Who can access it:</strong> Only authorized project researchers via a private, token-authenticated analytics dashboard. Beta emails are never shown in general analytics or public reports.</li>
-    <li><strong>Retention period:</strong> Up to 12 months after the research campaign ends, after which raw survey data is purged or aggregated.</li>
-    <li><strong>Optional beta signup:</strong> Requires your separate, unchecked-by-default consent and is stored in a dedicated table without linking to your survey answers.</li>
-    <li><strong>Deletion &amp; withdrawal:</strong> Email <span id="contactEmailLabel"></span> with your anonymous Explorer ID (to delete survey answers) or your email address (to unsubscribe and delete from the beta list).</li>
+    <li><strong>What we collect:</strong> Your anonymous survey answers, which step you reached, and which link brought you here (like LinkedIn or Instagram).</li>
+    <li><strong>What we never ask for:</strong> No name, phone number, Aadhaar/PAN, passwords, bank details, location, or stored IP address.</li>
+    <li><strong>Where it is kept:</strong> Stored securely on our encrypted cloud research database (Supabase/Render) and viewable only by the product research team for up to 12 months.</li>
+    <li><strong>Optional email:</strong> If you sign up for early access at the end, your email is stored in a completely separate list and is never linked to your survey answers.</li>
+    <li><strong>Removing your data:</strong> Email <span id="contactEmailLabel"></span> anytime to unsubscribe or request data deletion.</li>
   </ul>
 </dialog>
 
@@ -505,10 +486,10 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
   const QUESTIONS = [
     {
       stageNum: 1,
-      tag: "LEVEL 1 · YOUR WORLD",
-      title: "First, a little about your phone life.",
-      desc: "Just enough context to understand whose problems we're hearing. No personal identifiers.",
-      skipNote: "All 3 quick taps are required on this level.",
+      tag: "STEP 1 · ABOUT YOU",
+      title: "A quick bit about your phone.",
+      desc: "Just 3 quick taps — no name or personal info needed.",
+      skipNote: "",
       fields: [
         {
           id: "role",
@@ -547,14 +528,14 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
     },
     {
       stageNum: 2,
-      tag: "LEVEL 2 · THE FRICTION FINDER",
-      title: "Where does your phone make life harder?",
-      desc: "Think about the last 7 days. Choose up to 3 frustrations that genuinely happened — not things that merely sound interesting.",
-      skipNote: "Pick at least 1 frustration (or 'None of these') and frequency. The workaround text box is optional.",
+      tag: "STEP 2 · DAILY ANNOYANCES",
+      title: "What's annoyed you on your phone lately?",
+      desc: "Think about the last week. Tap up to 3 things that really happened to you.",
+      skipNote: "",
       fields: [
         {
           id: "pain_points",
-          label: "Which have frustrated you recently? (Choose 1 to 3)",
+          label: "Which ones happened recently? (Pick 1 to 3)",
           type: "multi",
           min: 1,
           max: 3,
@@ -572,7 +553,7 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
         },
         {
           id: "pain_frequency",
-          label: "How often does your biggest frustration happen?",
+          label: "How often does this happen?",
           type: "single",
           opts: [
             ["1️⃣", "Less than once a week"],
@@ -586,70 +567,70 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
           label: "What do you usually do when it happens?",
           type: "text",
           maxLength: 500,
-          placeholder: "e.g. search manually, ask someone, use another app…",
+          placeholder: "e.g. scroll endlessly, ask someone, switch apps…",
           optional: true
         }
       ]
     },
     {
       stageNum: 3,
-      tag: "LEVEL 3 · TRY THE SUPERPOWERS",
-      title: "Which of these would actually help?",
-      desc: "Imagine these proposed abilities existed on your phone. Rate real-life usefulness, not how futuristic they sound.",
-      skipNote: "Rate all 5 scenarios from 1 (Not useful) to 5 (Very useful).",
+      tag: "STEP 3 · WOULD THIS HELP?",
+      title: "How useful would these be for you?",
+      desc: "Tap 1 (not useful) to 5 (very useful) for each idea.",
+      skipNote: "",
       fields: [
         {
           id: "scenario_gallery",
-          label: "Find a photo by describing it — “the receipt from my trip” — without scrolling endlessly.",
+          label: "Find a photo just by describing it — like “the receipt from my trip” — without scrolling.",
           type: "rating",
           lowLabel: "Not useful",
           highLabel: "Very useful",
-          legend: "1 = Not useful · 5 = Extremely useful"
+          legend: "1 = Not useful · 5 = Very useful"
         },
         {
           id: "scenario_planner",
-          label: "Turn “help me prepare for tomorrow” into a suggested plan using your tasks and calendar.",
+          label: "Say “help me plan tomorrow” and get a quick plan from your tasks and calendar.",
           type: "rating",
           lowLabel: "Not useful",
           highLabel: "Very useful",
-          legend: "1 = Not useful · 5 = Extremely useful"
+          legend: "1 = Not useful · 5 = Very useful"
         },
         {
           id: "scenario_docs",
-          label: "Find a document and summarize the key details stored on your phone.",
+          label: "Find a PDF or document on your phone and get the key points in seconds.",
           type: "rating",
           lowLabel: "Not useful",
           highLabel: "Very useful",
-          legend: "1 = Not useful · 5 = Extremely useful"
+          legend: "1 = Not useful · 5 = Very useful"
         },
         {
           id: "scenario_voice",
-          label: "Use natural voice instructions to start permitted actions, like drafting a reminder.",
+          label: "Speak naturally to handle small phone tasks, like setting a reminder.",
           type: "rating",
           lowLabel: "Not useful",
           highLabel: "Very useful",
-          legend: "1 = Not useful · 5 = Extremely useful"
+          legend: "1 = Not useful · 5 = Very useful"
         },
         {
           id: "scenario_expenses",
-          label: "Understand your spending from information you choose to add or connect locally.",
+          label: "See where your money goes from bills or spending info you choose to add.",
           type: "rating",
           lowLabel: "Not useful",
           highLabel: "Very useful",
-          legend: "1 = Not useful · 5 = Extremely useful"
+          legend: "1 = Not useful · 5 = Very useful"
         }
       ]
     },
     {
       stageNum: 4,
-      tag: "LEVEL 4 · BUILD YOUR LOADOUT",
-      title: "You can only equip 3 powers.",
-      desc: "Pick the exact three capabilities you would want first. This forced trade-off helps us prioritize the first version.",
-      skipNote: "Choose exactly 3 powers to lock in your MVP loadout.",
+      tag: "STEP 4 · PICK YOUR TOP 3",
+      title: "Pick your top 3 favorites.",
+      desc: "If your phone could only get 3 of these features first, which 3 would you pick?",
+      skipNote: "Pick any 3 to continue.",
       fields: [
         {
           id: "top_features",
-          label: "Choose exactly 3 capabilities for your loadout",
+          label: "Tap any 3:",
           type: "multi",
           min: 3,
           max: 3,
@@ -670,39 +651,39 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
     },
     {
       stageNum: 5,
-      tag: "LEVEL 5 · THE MAGIC WAND",
-      title: "Your turn to invent the superpower.",
-      desc: "No feature list. Tell us what one superpower you wish your smartphone had. A real-life recent incident is even more useful.",
-      skipNote: "Both open-ended questions are optional — skip ahead whenever you're ready.",
+      tag: "STEP 5 · YOUR WISHLIST",
+      title: "If you had a magic wand…",
+      desc: "Totally optional — tap Continue to skip if nothing comes to mind.",
+      skipNote: "Optional — feel free to skip straight ahead.",
       fields: [
         {
           id: "magic_wand",
-          label: "If your phone had one new superpower, what would you ask it to do?",
+          label: "What's one thing you wish your phone could just handle for you?",
           type: "textarea",
           maxLength: 1500,
-          placeholder: "Imagine it's Monday morning. What would you love your phone to take care of?",
+          placeholder: "e.g. sort my screenshots, remind me to pay bills, reply to routine texts…",
           optional: true
         },
         {
           id: "last_incident",
-          label: "Can you describe a recent incident where this would have helped?",
+          label: "When was the last time this would have helped?",
           type: "text",
           maxLength: 800,
-          placeholder: "A single sentence is plenty…",
+          placeholder: "One quick sentence is plenty…",
           optional: true
         }
       ]
     },
     {
       stageNum: 6,
-      tag: "LEVEL 6 · THE TRUST CHECK",
-      title: "What would make you comfortable using it?",
-      desc: "Privacy is a design choice, not a slogan. Tell us where your real boundaries are — saying no is completely fine.",
-      skipNote: "Permission concerns are multi-select (optional if none). Processing preference, control, and adoption likelihood are required.",
+      tag: "STEP 6 · PRIVACY & TRUST",
+      title: "What would make you feel safe using it?",
+      desc: "Be totally honest about your privacy boundaries — saying no is fine.",
+      skipNote: "",
       fields: [
         {
           id: "processing_pref",
-          label: "Where would you prefer your personal data to be processed?",
+          label: "Where would you want your personal info to be handled?",
           type: "single",
           opts: [
             ["📴", "Only on my device"],
@@ -713,7 +694,7 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
         },
         {
           id: "permission_concerns",
-          label: "Which permissions would make you cautious? (Choose any)",
+          label: "Which phone permissions would make you cautious? (Pick any)",
           type: "multi",
           optional: true,
           exclusiveOption: PERM_NONE,
@@ -731,7 +712,7 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
         },
         {
           id: "trust_control",
-          label: "Which privacy control matters most to you?",
+          label: "Which safety control matters most to you?",
           type: "single",
           opts: [
             ["🔘", "I approve every action"],
@@ -743,7 +724,7 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
         },
         {
           id: "privacy_adoption",
-          label: "If useful features worked offline and personal data stayed on-device, how likely would you be to try it?",
+          label: "If it worked offline and kept your data on your phone, how likely would you be to try it?",
           type: "rating",
           lowLabel: "Very unlikely",
           highLabel: "Very likely",
@@ -753,14 +734,14 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
     },
     {
       stageNum: 7,
-      tag: "LEVEL 7 · YOUR CALL",
-      title: "One last thing — your call.",
-      desc: "Your answers are just as valuable if you aren't interested in a beta. We don't need your name or email to count your response.",
-      skipNote: "Choose your prototype interest to submit. Feedback is optional.",
+      tag: "STEP 7 · ALMOST DONE",
+      title: "One last quick tap!",
+      desc: "Honest answers help even if this isn't for you.",
+      skipNote: "",
       fields: [
         {
           id: "beta_interest",
-          label: "Would you try an early prototype when it's ready?",
+          label: "Would you try an early version when it's ready?",
           type: "single",
           opts: [
             ["🚀", "Yes, definitely"],
@@ -771,10 +752,10 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
         },
         {
           id: "anything_else",
-          label: "Anything else we should know?",
+          label: "Anything else you'd like to tell us?",
           type: "textarea",
           maxLength: 1500,
-          placeholder: "Optional feedback, skepticism, or ideas…",
+          placeholder: "Optional — any thoughts or doubts…",
           optional: true
         }
       ]
@@ -898,7 +879,7 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
     const countEl = $("loadoutCount");
     const slotsEl = $("loadoutSlots");
     if (!countEl || !slotsEl) return;
-    countEl.textContent = `${selected.length} / 3 equipped`;
+    countEl.textContent = selected.length === 3 ? "3 of 3 — Ready!" : `${selected.length} of 3 chosen`;
     countEl.classList.toggle("ready", selected.length === 3);
 
     const iconMap = {};
@@ -912,7 +893,7 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
         slot.innerHTML = `<span aria-hidden="true">${iconMap[selected[i]] || "⚡"}</span><span>${selected[i]}</span>`;
       } else {
         slot.className = "slot";
-        slot.textContent = `Slot ${i + 1} — Empty`;
+        slot.textContent = `Pick ${i + 1}`;
       }
       slotsEl.appendChild(slot);
     }
@@ -935,8 +916,8 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
     $("survey").classList.remove("hidden");
 
     const pct = Math.round((stage / QUESTIONS.length) * 100);
-    $("level").textContent = `LEVEL ${q.stageNum} OF ${QUESTIONS.length}`;
-    $("percent").textContent = `${pct}% complete`;
+    $("level").textContent = `STEP ${q.stageNum} OF ${QUESTIONS.length}`;
+    $("percent").textContent = `${pct}% done`;
     $("fill").style.width = `${pct}%`;
     $("progressBar").setAttribute("aria-valuenow", String(pct));
     renderStageDots();
@@ -973,8 +954,8 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
           bar.className = "loadout-bar";
           bar.innerHTML = `
             <div class="loadout-head">
-              <span>⚡ Your MVP Power Loadout</span>
-              <span class="loadout-count" id="loadoutCount">0 / 3 equipped</span>
+              <span>⚡ Your Top 3 Picks</span>
+              <span class="loadout-count" id="loadoutCount">0 of 3 chosen</span>
             </div>
             <div class="loadout-slots" id="loadoutSlots"></div>
           `;
@@ -1087,7 +1068,11 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
         const counter = document.createElement("div");
         counter.className = "char-count";
         const updateCount = () => {
-          if (f.maxLength) counter.textContent = `${el.value.length} / ${f.maxLength}`;
+          if (f.maxLength && el.value.length > f.maxLength * 0.6) {
+            counter.textContent = `${el.value.length} / ${f.maxLength}`;
+          } else {
+            counter.textContent = "";
+          }
         };
         updateCount();
 
@@ -1111,21 +1096,21 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
     for (const f of q.fields) {
       if (f.optional) continue;
       if (f.type === "single" && !answers[f.id]) {
-        return `Please choose an option for: "${f.label}"`;
+        return "Please pick an option above before continuing.";
       }
       if (f.type === "rating" && !answers[f.id]) {
-        return "Please select a rating from 1 to 5 for each item on this level.";
+        return "Please tap a number (1–5) for each one.";
       }
       if (f.type === "multi") {
         const chosen = answers[f.id] || [];
         if (f.min && f.max && f.min === f.max && chosen.length !== f.min) {
-          return `Please equip exactly ${f.min} powers (${chosen.length} / ${f.min} selected).`;
+          return `Please pick ${f.min} options (${chosen.length} of ${f.min} chosen).`;
         }
         if (f.min && chosen.length < f.min) {
-          return `Please choose at least ${f.min} option for: "${f.label}"`;
+          return `Please pick at least ${f.min} option.`;
         }
         if (f.max && chosen.length > f.max) {
-          return `Please choose at most ${f.max} options for: "${f.label}"`;
+          return `You can pick at most ${f.max} options.`;
         }
       }
     }
@@ -1134,7 +1119,6 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
 
   function showCompletionScreen(message) {
     $("thanks").textContent = message;
-    $("explorerIdDisplay").textContent = anonId;
 
     const chips = $("equippedSummary");
     chips.innerHTML = "";
@@ -1198,7 +1182,7 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
     showError("");
 
     const slowTimer = setTimeout(() => {
-      $("submitStatus").textContent = "Connecting to the research server (free-tier servers can take ~20–40s to wake up)…";
+      $("submitStatus").textContent = "Saving your answers — almost done (just a few seconds)…";
     }, 3500);
 
     const durationSeconds = startedAtMs
@@ -1235,14 +1219,14 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
       if (resp.status === 201 || resp.ok) {
         localStorage.removeItem("survey_draft_v2");
         localStorage.setItem("survey_submitted_v2", "1");
-        showCompletionScreen("Thank you — your anonymous survey response has been securely recorded.");
+        showCompletionScreen("Your answers are saved. Thanks for helping shape this idea!");
         return;
       }
 
       if (resp.status === 409) {
         localStorage.removeItem("survey_draft_v2");
         localStorage.setItem("survey_submitted_v2", "1");
-        showCompletionScreen("Your response was already recorded earlier — thank you for participating!");
+        showCompletionScreen("We already got your answers earlier — thank you!");
         return;
       }
 
@@ -1255,16 +1239,16 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
       trackEvent("survey_error", 7, { error_code: `http_${resp.status}` });
       showError(serverDetail);
       $("next").disabled = false;
-      $("next").textContent = "Retry submission →";
+      $("next").textContent = "Try again →";
     } catch (err) {
       clearTimeout(slowTimer);
       $("submitStatus").textContent = "";
       trackEvent("survey_error", 7, { error_code: err && err.name === "AbortError" ? "timeout" : "network" });
       showError(
-        "We couldn't reach the research server right now. Your answers are still kept on this screen — please tap 'Retry submission' in a few seconds."
+        "Couldn't reach the server just now. Your answers are still here — tap 'Try again' in a moment."
       );
       $("next").disabled = false;
-      $("next").textContent = "Retry submission →";
+      $("next").textContent = "Try again →";
     }
   });
 
@@ -1277,17 +1261,17 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       statusEl.style.color = "var(--danger)";
-      statusEl.textContent = "Please enter a valid email address, or choose 'No thanks, I'm done'.";
+      statusEl.textContent = "Please enter a valid email, or tap 'No thanks, I'm done'.";
       return;
     }
     if (!consent) {
       statusEl.style.color = "var(--danger)";
-      statusEl.textContent = "Please tick the explicit consent checkbox before joining the optional tester list.";
+      statusEl.textContent = "Please tick the box above so we know it's okay to email you.";
       return;
     }
 
     $("betaSubmit").disabled = true;
-    $("betaSubmit").textContent = "Joining…";
+    $("betaSubmit").textContent = "Saving…";
     statusEl.textContent = "";
 
     try {
@@ -1313,15 +1297,15 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
         trackEvent("beta_signup_submitted", 7, {});
         statusEl.style.color = "var(--good)";
         statusEl.textContent = data.already_registered
-          ? "This email is already on the optional tester list. Thank you!"
-          : "You're on the optional prototype tester list. Thank you!";
+          ? "You're already on the list. Thank you!"
+          : "You're on the list — we'll let you know when it's ready!";
         $("betaEmail").value = "";
         $("betaConsent").checked = false;
-        $("betaSubmit").textContent = "Joined ✓";
+        $("betaSubmit").textContent = "You're in ✓";
         return;
       }
 
-      let msg = "Could not register right now. Please try again.";
+      let msg = "Could not sign you up right now. Please try again.";
       try {
         const errBody = await resp.json();
         if (errBody && typeof errBody.detail === "string") msg = errBody.detail;
@@ -1329,29 +1313,19 @@ dialog.privacy-modal::backdrop{background:rgba(4,7,15,.78);backdrop-filter:blur(
       statusEl.style.color = "var(--danger)";
       statusEl.textContent = msg;
       $("betaSubmit").disabled = false;
-      $("betaSubmit").textContent = "Join the optional tester list";
+      $("betaSubmit").textContent = "Notify me";
     } catch (_) {
       statusEl.style.color = "var(--danger)";
-      statusEl.textContent = "Unable to reach the server right now. Please try again in a moment.";
+      statusEl.textContent = "Couldn't reach the server right now. Please try again in a moment.";
       $("betaSubmit").disabled = false;
-      $("betaSubmit").textContent = "Join the optional tester list";
-    }
-  });
-
-  $("copyIdBtn").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(anonId);
-      $("copyIdBtn").textContent = "Copied ✓";
-      setTimeout(() => { $("copyIdBtn").textContent = "Copy ID"; }, 2000);
-    } catch (_) {
-      $("copyIdBtn").textContent = "Select & copy above";
+      $("betaSubmit").textContent = "Notify me";
     }
   });
 
   $("finish").addEventListener("click", () => {
     $("betaCard").classList.add("hidden");
     $("finish").classList.add("hidden");
-    $("thanks").textContent = "All set! Thank you for sharing your honest perspective on offline personal AI.";
+    $("thanks").textContent = "All done! Thanks again for sharing your honest thoughts.";
   });
 
   // Privacy modal wiring
